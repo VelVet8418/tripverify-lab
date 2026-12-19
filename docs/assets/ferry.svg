@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 170">
+<defs>
+ <pattern width="9" height="10" patternUnits="userSpaceOnUse" id="windows"><rect width="6.2" height="8" rx="1" fill="#193f58"/><path d="m0 8 6-8h-4L0 4" fill="#388098"/></pattern>
+ <g id="ship" stroke="#24485c" stroke-linejoin="round">
+ <path d="M59 91V58h123l35 13 8 18Z" fill="#f8e5b8"/>
+ <path d="M54 58V40h99l10 17Z" fill="#fffae3"/>
+ <path d="M49 39h119v3H48Z" fill="#a34934"/>
+ <path d="M135 59V35h33l19 24Z" fill="#fdf5dd"/>
+ <path d="M131 35h41v2h-40Z" fill="#00699a"/>
+ <path d="M61 46h67v8H61zm80-5h24l9 10h-33Z" fill="url(#windows)" stroke="none"/>
+ <path d="M145 34V9m-4 8h15m-21 17 10-16 12 16m-42 5V26h9v13" stroke-width="1.45" fill="none"/>
+ <path d="M144 9h-20v10l20-3Z" fill="#eb493c" stroke="none"/>
+ <path d="m47 57 144-1 8 4H47Z" fill="#197d98"/>
+ <path d="M70 64h111v11H69Z" fill="url(#windows)" stroke="none"/>
+ <path d="M188 64h9l15 12h-24Z" fill="#286580"/>
+ <path d="M46 72v17m7-19v12m181-11v14m6-14v12m6-12v10M46 72h16m159 0h35" fill="none"/>
+ <path d="M39 82q155 6 225-9l-17 23-15 8H65L45 98Z" fill="#06496b" stroke-width="1.7"/>
+ <path d="M42 82q141 7 220-8l-7 10q-106 10-211 4Z" fill="#fff9e0" stroke="none"/>
+ <path d="M45 98h201l-11 5H63Z" fill="#cf4533" stroke="none"/>
+ <path d="M58 79h152" stroke-width="2" stroke="#e35641"/>
+ <g fill="#182f41"><circle cx="63" cy="87" r="5"/><circle cx="137" cy="90" r="4.6"/><circle cx="208" cy="85" r="5"/><circle cx="239" cy="81" r="4.8"/></g>
+ <g fill="none" stroke="#f6683e" stroke-width="2.4"><circle cx="64" cy="64" r="3.7"/><circle cx="123" cy="64" r="3.7"/><circle cx="86" cy="49" r="3.6"/></g></g></defs>
+<use href="#ship" transform="translate(0 160) scale(1 -.51)" opacity=".26"/>
+<g stroke="#fbfdee" fill="none" stroke-linecap="round">
+ <path d="M4 98q40 2 58-2m-45 9h108m-75 3h128m-55-4 99 1q19 1 36-9m-95 14h90m-4-8h20m-10-6h11M8 112h88" stroke-width="2"/>
+ <path d="M22 117h143m53-7h80m-184 12h92m-68 12h37m43-15h61m-225 6h70m-39-13h60" opacity=".75"/>
+</g><use href="#ship"/>
+</svg>

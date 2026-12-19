@@ -1,0 +1,54 @@
+# Before you go · TripVerify Lab
+
+[Explore the three cities](https://velvet8418.github.io/tripverify-lab/en/) · [中文说明](README.md)
+
+[![West Lake at dusk, a ferry in Xiamen and a palace tower above a snowy moat in Beijing](docs/assets/share/cities-en.jpg)](https://velvet8418.github.io/tripverify-lab/en/)
+
+Two AI itineraries get every visit inside opening hours. Yet one asks you to leave a place and reach the next one in the same minute, six times.
+
+Try changing one number. The share link carries your settings into either language. The QR code on each poster opens the original question.
+
+| City | Try it | Poster |
+| --- | --- | --- |
+| [Hangzhou · Five minutes](https://velvet8418.github.io/tripverify-lab/en/hangzhou/) | [Add seven minutes to each transfer.](https://velvet8418.github.io/tripverify-lab/en/hangzhou/#try?buffer=7) How close to opening or closing does the tightest stop get? | [EN](docs/assets/share/hangzhou-en-poster.png) · [中文](docs/assets/share/hangzhou-poster.png) |
+| [Xiamen · Two tickets](https://velvet8418.github.io/tripverify-lab/en/xiamen/) | [Take ¥55 for two admission tickets.](https://velvet8418.github.io/tripverify-lab/en/xiamen/#try?budget=55) What do you still need to check? | [EN](docs/assets/share/xiamen-en-poster.png) · [中文](docs/assets/share/xiamen-poster.png) |
+| [Beijing · At the gate](https://velvet8418.github.io/tripverify-lab/en/beijing/) | [Reach the ticket check at 15:25.](https://velvet8418.github.io/tripverify-lab/en/beijing/#try?clock=925) Can you still spend two hours inside? | [EN](docs/assets/share/beijing-en-poster.png) · [中文](docs/assets/share/beijing-poster.png) |
+
+## How much time is left?
+
+Between two consecutive visits on the same day, the gap has to cover the travel time reported in the plan. In Hangzhou, all eight transfers fit in A. Seven of the 16 fall short in B. Keep the visit order, durations and daily limits of B. Add an equal buffer to every transfer, then maximize the smallest margin between any visit and its opening or closing time.
+
+| Extra minutes per transfer | Delays only | Earlier or later |
+| ---: | ---: | ---: |
+| 5 | 0 min, just fits | 18 min |
+| 6 | No fit | 12 min |
+| 7 | No fit | 4 min |
+| 8 | No fit | No fit |
+
+At the original visit times, both plans passed the hours check. Of the 22 distinct sites, four appear only in A, 12 only in B, and six in both. Hide the hours for any three and count a missing record as a failure. In 224 of the 1,540 ways to do this, a tie becomes a false win. Hiding three sites exclusive to B gives A the win in 220 cases. The reverse happens in four. **All 1,540 combinations use one pair of plans.** They cannot establish a model ranking or a rate of real travel problems.
+
+The Xiamen and Beijing stories describe hypothetical visits on 29 December 2026. Public ticket rules are separate from the research examples on those pages. Check actual prices, availability, transport and temporary changes before travelling.
+
+## Reproduce the examples
+
+Download and unzip this repository, then open [docs/index.html](docs/index.html) or [docs/en/index.html](docs/en/index.html). The fonts, illustrations and JavaScript are bundled. No account, model API or build step is required. The calculations run in your browser. Shared settings are numeric URL fragments.
+
+Run these commands from the repository root with Python 3.10+ and, for the last check, Node.js 18+. They require no third-party packages.
+
+```sh
+python tools/check_tables.py
+python tools/missing_hours.py data/group-inventory.csv --k 3
+python tools/build_site.py --check
+python -m unittest discover -s tests
+node --test tests/math.test.js
+```
+
+- The [data notes](data/README.md) describe the anonymous groups and inequalities behind the counts and margins. The summaries cannot validate the omitted route records.
+- Use the [scheduling solver](tools/lake_hours.py) with your own day of visits or the [missing-hours counter](tools/missing_hours.py) with grouped site counts.
+- Edit the [page generator](tools/build_site.py), then run `python tools/build_site.py` to rebuild the eight HTML pages. Styles and interactions live in [docs/assets](docs/assets/). A separate deployment needs its own site addresses, repository links, QR codes and appropriate material permissions.
+
+## Credits and scope
+
+The examples include AI-generated plans. AI assisted the analysis, code, illustrations and bilingual writing. Each scene is an artistic composite. See [sources, versions and transformations](SOURCES.md) for the LAMDA-NeSy ChinaTravel data, archived predictions, public notices, artwork references and font licenses.
+
+The [MIT license](LICENSE) covers original software code only. It excludes editorial text, illustrations, data, papers and third-party materials.
