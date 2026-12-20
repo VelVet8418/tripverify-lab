@@ -30,6 +30,17 @@ class Links(HTMLParser):
 
 
 class LessonTests(unittest.TestCase):
+    def test_feedback_leads_to_the_lesson_thread(self):
+        thread = 'https://github.com/VelVet8418/tripverify-lab/discussions/4'
+        for folder in (ROOT, DEMO):
+            for name in ('README.md', 'README.en.md'):
+                path = folder / name
+                self.assertIn(f']({thread})', path.read_text(encoding='utf8'), path)
+        for slug in ('dsh', 'en/dsh'):
+            page = DOCS / slug / 'index.html'
+            links = Links(page.read_text(encoding='utf8'))
+            self.assertIn(thread, [a.get('href') for tag, a in links.tags if tag == 'a'], page)
+
     def test_two_local_captures(self):
         for name in ('capture.json', 'capture-rc2.json'):
             with self.subTest(name=name):

@@ -34,7 +34,7 @@
 
 第一张票 80 元，预算只有 79 元。一个工具指出超支，另一个没找到你要查的引文。两条命令都返回 1。你会重试哪一条？
 
-[揭开四组证据](https://velvet8418.github.io/tripverify-lab/dsh/) · [English](https://velvet8418.github.io/tripverify-lab/en/dsh/) · [复跑八个例子](examples/dsh/README.md) · [给同伴出一道题](https://github.com/VelVet8418/tripverify-lab/discussions/categories/show-and-tell)
+[揭开四组证据](https://velvet8418.github.io/tripverify-lab/dsh/) · [English](https://velvet8418.github.io/tripverify-lab/en/dsh/) · [复跑八个例子](examples/dsh/README.md) · [给同伴出一道题](https://github.com/VelVet8418/tripverify-lab/discussions/4)
 
 这是独立的非官方 DeepSeek Harness 教学练习。真实命令在两版宿主中运行，模型回复由本地脚本预设。只涉及虚构行程和公开示例。
 

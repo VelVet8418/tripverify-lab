@@ -36,7 +36,7 @@ For a custom day, `start_windows` in [lake_hours.py](tools/lake_hours.py) return
 
 One ticket costs ¥80 on a ¥79 budget. A travel checker flags the overspend. A citation checker cannot find a claim. Both commands return 1. What evidence would change your next step?
 
-[Try four pairs](https://velvet8418.github.io/tripverify-lab/en/dsh/) · [中文](https://velvet8418.github.io/tripverify-lab/dsh/) · [Replay eight examples](examples/dsh/README.en.md) · [Share a counterexample](https://github.com/VelVet8418/tripverify-lab/discussions/categories/show-and-tell)
+[Try four pairs](https://velvet8418.github.io/tripverify-lab/en/dsh/) · [中文](https://velvet8418.github.io/tripverify-lab/dsh/) · [Replay eight examples](examples/dsh/README.en.md) · [Share a counterexample](https://github.com/VelVet8418/tripverify-lab/discussions/4)
 
 This independent, unofficial exercise uses real commands and scripted model replies in two versions of DeepSeek Harness. It uses fictional plans and a public demo ledger.
 
