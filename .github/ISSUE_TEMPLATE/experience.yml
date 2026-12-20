@@ -1,0 +1,31 @@
+name: 使用问题 · Experience report
+description: 操作、读屏、显示或计算问题。 Report a reading, interaction or calculation problem.
+title: "[Reader] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: 无需提供个人心情、截图或任何行程信息。 You can omit mood entries, screenshots and personal travel details.
+  - type: input
+    id: page
+    attributes:
+      label: 城市、页面与语言 · City, page and language
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 设备、浏览器与版本 · Device, browser and version
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何复现 · Steps to reproduce
+      description: 可说明在线或离线、键盘操作、屏幕宽度与动态设置。 Include online or offline use, keys, viewport or motion settings where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 实际和预期结果 · Actual and expected results
+    validations:
+      required: true

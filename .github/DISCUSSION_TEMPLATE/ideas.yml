@@ -1,0 +1,39 @@
+title: "[City] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎用中文或英文写下一幕。可以用假想行程，请隐去票证、姓名和定位信息。
+        A fictional trip is welcome. Please leave out tickets, names and location traces.
+  - type: input
+    id: place
+    attributes:
+      label: 城市与场景 · City and scene
+      placeholder: 湖畔的最后一班船 · The last boat across a lake
+    validations:
+      required: true
+  - type: textarea
+    id: fork
+    attributes:
+      label: 哪一刻让人犹豫 · The moment of hesitation
+      description: 写一小段旅途中遇到的难题。 Describe the dilemma in a few lines.
+    validations:
+      required: true
+  - type: textarea
+    id: paths
+    attributes:
+      label: 两种选择会让接下来发生什么 · Two choices and their consequences
+      description: 可以改变时间、路线、开销或画面。心情留给读者自己决定。 Consider time, routes, cost or scenery. Let readers choose how they feel.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 哪些有据可查，哪些是假设 · Sources and assumptions
+      description: 适用日期、官方链接或需要继续核实的条件。 Include relevant dates, public sources or questions still to check.
+  - type: textarea
+    id: help
+    attributes:
+      label: 你愿意参与哪一步 · How would you like to help?
+      description: 仅提议故事也可以。 The idea itself is a welcome contribution.

@@ -9,7 +9,7 @@
   const choice = (button, active) => button.setAttribute('aria-pressed', String(active));
   const fmt = n => n.toLocaleString('en-US');
   const pad = n => String(n).padStart(2, '0');
-  const slide = document.querySelector('input[type="range"]');
+  const slide = document.querySelector('.console input[type="range"]');
   const presets = document.querySelectorAll('button[data-value]');
   const masks = document.querySelectorAll('button[data-mask]');
   const math = window.TripMath;
@@ -144,7 +144,10 @@
   }));
   masks.forEach(btn => btn.addEventListener('click', () => hideHours(Number(btn.dataset.mask))));
   slide.addEventListener('input', update);
-  restoreSettings();
+  // Wait until deferred scripts have given the scroll its full height.
+  // A fragment can arrive while the later reader scripts are still loading.
+  if (document.readyState === 'complete') restoreSettings();
+  else document.addEventListener('DOMContentLoaded',restoreSettings,{once:true});
   window.addEventListener('hashchange', () => {
     if (location.hash.startsWith('#try?')) restoreSettings();
   });
@@ -154,6 +157,37 @@
   const scene = art.querySelector('.scene-frame');
   const print = scene.querySelector('.full-print');
   const focusPoints = art.querySelectorAll('[data-detail]');
+  const sheets = art.querySelectorAll('[data-sheet]');
+  const details = [...focusPoints].map(btn => [btn.dataset.detail, btn.textContent]);
+  const closeups = {
+    hangzhou: [
+      [['.51,.49,2.65','过桥红伞','Red umbrella'],['.832,.54,2.6','湖边小亭','Pavilion']],
+      [['.47,.71,2.58','水中石塔','Stone lantern'],['.78,.523,2.55','亭中灯影','Lamplight']]
+    ],
+    xiamen: [
+      [['.63,.49,2.8','骑楼花窗','Arched windows'],['.49,.579,2.6','街边小店','Shops']],
+      [['.781,.406,2.57','海岸灯塔','Lighthouse'],['.52,.70,2.55','白帆归港','Sails']]
+    ],
+    beijing: [
+      [['.618,.31,2.5','重檐金瓦','Golden tiles'],['.616,.599,2.55','三道券门','Three arches']],
+      [['.7,.49,2.5','门前红灯','Lanterns'],['.568,.23,2.57','檐上明月','Moonrise']]
+    ]
+  };
+  function sheet(i, point = 0) {
+    sheets.forEach((button, n) => choice(button, n === i));
+    gallery.src = i ? document.body.dataset.assets + 'scroll/' + city + '-' + (i+1) + '.webp' : gallery.dataset.src;
+    gallery.alt = document.querySelector('[data-plate="' + i + '"]').textContent;
+    print.querySelector('.vessel').hidden = !!i;
+    print.classList.toggle('later', !!i);
+    focusPoints.forEach((button, j) => {
+      if (!j) return;
+      const [pos, label, english] = i ? closeups[city][i-1][j-1] : details[j];
+      button.dataset.detail = pos;
+      button.textContent = i ? t(label, english) : label;
+    });
+    showFocus(focusPoints[point]);
+  }
+  sheets.forEach((button, i) => button.addEventListener('click', () => sheet(i)));
 
   function showFocus(target) {
     const [x, y, focus] = target.dataset.detail.split(',').map(Number);
@@ -176,9 +210,11 @@
   document.querySelectorAll('[data-show]').forEach(opener => opener.addEventListener('click', () => {
     const dialog = id(opener.dataset.show);
     put('copy-message','');
-    if (dialog === art && !gallery.hasAttribute('src')) gallery.src = gallery.dataset.src;
     dialog.showModal();
-    if (dialog === art) showFocus(focusPoints[0]);
+    if (dialog === art) {
+      const plate = +document.querySelector('.journey').dataset.art || 0;
+      sheet(plate, opener.id === 'inspect' ? +opener.dataset.point || 1 : 0);
+    }
   }));
   document.querySelectorAll('dialog').forEach(dialog => {
     dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());

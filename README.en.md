@@ -4,9 +4,17 @@
 
 [![West Lake at dusk, a ferry in Xiamen and a palace tower above a snowy moat in Beijing](docs/assets/share/cities-en.jpg)](https://velvet8418.github.io/tripverify-lab/en/)
 
-Two AI itineraries get every visit inside opening hours. Yet one asks you to leave a place and reach the next one in the same minute, six times.
+You pause for five minutes on the bridge. How long will your friend at the teahouse have to wait? A bowl of soup or a photograph can change the rest of your day, too.
 
-Try changing one number. The share link carries your settings into either language. The QR code on each poster opens the original question.
+Pick a city. Scroll, drag sideways or use the arrow keys. Make two choices, or select **Scenery only** and **Play the scroll** for a tour of about 42 seconds. Touch the picture or scroll to pause. On arrival, keep a postcard with a scene, your route and a note to yourself. Sound starts off. Reduced motion uses still chapters.
+
+**You choose whether to record a mood.** Choices, moods and notes stay in the current page. Reloading or closing it discards them. A downloaded postcard includes your entries. Share links carry only numeric experiment settings. The site has no visitor accounts, analytics scripts or survey backend.
+
+[Contribute](CONTRIBUTING.en.md) · [Suggest a city](https://github.com/VelVet8418/tripverify-lab/discussions/categories/ideas) · [Correct a source](https://github.com/VelVet8418/tripverify-lab/issues/new?template=correction.yml) · [Offline edition](https://github.com/VelVet8418/tripverify-lab/releases/latest)
+
+## From the story to an experiment
+
+The stories are fictional and the scenes are composites. The separate experiments use dated public information or research exercises. Two AI itineraries fit the opening times, yet one asks you to leave a place and reach the next in the same minute, six times. Skip straight to an experiment or try changing one input below.
 
 | City | Try it | Poster |
 | --- | --- | --- |
@@ -40,7 +48,7 @@ python tools/check_tables.py
 python tools/missing_hours.py data/group-inventory.csv --k 3
 python tools/build_site.py --check
 python -m unittest discover -s tests
-node --test tests/math.test.js
+node --test tests/math.test.js tests/journey.test.js
 ```
 
 - The [data notes](data/README.md) describe the anonymous groups and inequalities behind the counts and margins. The summaries cannot validate the omitted route records.

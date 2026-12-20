@@ -1,5 +1,31 @@
 # Sources and reuse
 
+## The illustrated journeys in version 2
+
+These are fictional vignettes, separate from the research examples. The
+teahouse appointment, route lengths, soup price, cash reserves, photograph
+delay and time at the gate are narrative assumptions. They are not observed
+trips, walking directions, reported visitor behaviour or live prices. The
+dated public rules below are used conditionally. Waiting for a photograph
+does not establish the time anyone will spend in a real queue.
+
+On each page the visitor can choose two actions, mark a mood before and
+after, and write a short private note on a downloadable image. These entries
+exist only in the open page and the image the visitor saves. No form sends
+them to the project. Numeric experiment settings are separate and can go in
+the link fragment. GitHub Pages hosts the files. Opening a GitHub discussion
+or issue leaves the site, and posting there is public. The journal provides
+no evidence of a causal effect on emotion.
+
+The three opening leaves, six subsequent prints, near branches and shore
+layers were composed for this edition with procedural drawing and AI
+assistance. The stylised pagodas, arcades, lighthouse, gate and winter walls
+combine locations and times of day. No view represents an exact walk or a
+promise of access after closing. The optional sound is generated with Web
+Audio oscillators and filtered noise. It contains no field recordings.
+The files under `docs/assets/scroll/`, including the embedded WebP pictures
+in `*-print.js`, are illustration assets outside the software license.
+
 ## Two hypothetical visits on 29 December 2026
 
 We checked these sources on 18 December 2026. Both examples assume regular

@@ -27,7 +27,22 @@ DESCRIPTIONS = {
                'Will ¥50 cover two tickets, from the botanical garden to the seaside?'),
     'beijing': ('离闭馆还有 55 分钟，你能走进故宫吗？',
                 'The Palace Museum closes in 55 minutes. Can you still get in?'),
-    '': ('三座城，三个临出发才会想到的问题。', 'Three cities. Three questions to ask before setting out.')}
+    '': ('走过杭州、厦门与北京。路上的一次选择，会改变抵达时的心情吗？', 'Three painted cities. How will a choice along the way affect the way you feel?')}
+OPENINGS = {
+    'hangzhou': ('如果走慢五分钟，你会看见什么？','What if you took five more minutes?'),
+    'xiamen': ('两张门票，还是一碗热汤？','Two tickets or a bowl of soup?'),
+    'beijing': ('等雪落满屋檐，还来得及吗？','Is there time to wait for the snow?')}
+LEADS = {
+    'hangzhou': ('晚霞只停一会儿。你愿意为它，向下一站借五分钟吗？', 'The light is fading. Would you borrow five minutes from your next stop?'),
+    'xiamen': ('风里有花生汤的香气。喝完这一碗，手里的钱还够两张票吗？', 'You catch the scent of peanut soup. Will a bowl leave enough for two tickets?'),
+    'beijing': ('若为这场初雪多等十分钟，午门还来得及进吗？', 'Ten more minutes for a photograph of the first snow. Will you still get in?')}
+VIEWS = {
+    'hangzhou': [('石桥晚霞','Sunset on the bridge','红伞走过石桥，晚霞映入湖中。','A red umbrella crosses a stone bridge at sunset.'),
+                 ('三潭月色','Moonlit waters','湖心三座小石塔映着月光，岸上亭中亮起了灯。','Three stone pagodas and a pavilion in the moonlight.')],
+    'xiamen': [('骑楼午后','Under the arcades','棕榈掩映骑楼，伞下是街边小店。','Palms shade the shopfronts of a coastal arcade.'),
+               ('海上落日','Sundown at sea','海岸礁石上有一座灯塔，三角白帆驶过落日。','A lighthouse on the rocks and white sails at sunset.')],
+    'beijing': [('朱墙午门','Meridian Gate','午门正面三道券门，游人沿积雪的栏杆前行。','Visitors pass snow-covered balustrades towards the three central arches of the Meridian Gate.'),
+                ('雪夜灯火','Snow and lanterns','朱墙边的灯笼映入河面，月亮从宫檐旁升起。','Lanterns reflect in the moat as the moon rises behind the roofs.')]}
 CTA = {'hangzhou':('重排行程','Try a new schedule'),
        'xiamen':('算算票钱','Check the budget'),
        'beijing':('拨动时钟','Turn back the clock')}
@@ -40,6 +55,16 @@ DETAILS = {
     'xiamen': [(('鼓浪屿八卦楼','Bagua Mansion'),.531,.429,2.6),(('世茂双子塔','Twin towers'),.802,.397,1.64)],
     'beijing': [(('角楼飞檐','Gilded eaves'),.738,.27,2.35),(('筒子河畔','By the moat'),.735,.59,2.08)]}
 ICONS = {
+    'play': '<path d="M7 4l13 8-13 8Z"/>',
+    'pause': '<path d="M8 5v14M16 5v14" stroke-width="3"/>',
+    'back': '<path d="M21 12H4m7-7-7 7 7 7"/>',
+    'ear': '<path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-8v6"/>',
+    'motion': '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a2 2 0 1 0-2-2M4 16h9a3 3 0 1 1-3 3"/>',
+    'eye': '<path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/>',
+    'again': '<path d="M4 4v6h6M4 10a8 8 0 1 1 2 8"/>',
+    'letter': '<rect x="2" y="5" width="20" height="14" rx="1.2"/><path d="m3 6 9 7 9-7M3 18l6-7m12 7-6-7"/>',
+    'pin': '<path d="m12 1 2 9 9 2-9 2-2 9-2-9-9-2 9-2Z" fill="currentColor" stroke="none"/>',
+    'people': '<circle cx="10" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2M17 3a4 4 0 0 1 0 8m2 3q3 1 3 6"/>',
     'arrow': '<path d="M3 12h17m-7-7 7 7-7 7"/>',
     'down': '<path d="M12 3v17M5 13l7 7 7-7"/>',
     'out': '<path d="M5 19 19 5M6 5h13v13"/>',
@@ -128,18 +153,103 @@ def frame(en,city):
   <link rel="icon" type="image/svg+xml" href="{docs}mark.svg">
   {preload}
   <link rel="stylesheet" href="{docs}site.css">
+  <link rel="stylesheet" href="{docs}journey.css">
   <noscript><style>.scene-controls,.range,.ends,.console .options,.mask-control,.share-row button{{display:none}}.field{{margin-bottom:1em}}</style></noscript>
   <script src="{docs}math.js" defer></script>
   <script src="{docs}site.js" defer></script>
+  <script src="{docs}journey-model.js" defer></script>
+  <script src="{docs}painting.js" defer></script>
+  <script src="{docs}studio.js" defer></script>
+  <script src="{docs}journey.js" defer></script>
 </head>
-<body data-city="{city}">
+<body data-city="{city}" data-assets="{docs}">
 <a class="skip" href="#{('story' if city else 'choose')}">{t('跳至正文','Skip to content')}</a>
 <header class="mast">
   {logo}
   <nav class="places" aria-label="{t('城市','Cities')}">{nav}</nav>
-  <div class="utilities"><a href="{swap}" class="language" lang="{t('en','zh-CN')}" hreflang="{t('en','zh-CN')}" aria-label="{t('English edition','切换到中文版')}">{ico('globe')}{t('EN','中文')}</a><a class="git" href="{GIT}">GitHub {ico("out")}</a></div>
+  <div class="utilities"><a class="join" href="#community" aria-label="{t('参与共建','Join the community')}">{ico('people')}<span>{t('参与共建','Contribute')}</span></a><a href="{swap}" class="language" lang="{t('en','zh-CN')}" hreflang="{t('en','zh-CN')}" aria-label="{t('English edition','切换到中文版')}">{ico('globe')}{t('EN','中文')}</a><a class="git" href="{GIT}">GitHub {ico("out")}</a></div>
 </header>
 <main>"""
+
+def panel_control(key, svg, name, pressed=False):
+    state=' aria-pressed="false"' if pressed else ''
+    return f'<button type="button" id="{key}" aria-label="{name}" title="{name}"{state}>{ico(svg)}<span>{name}</span></button>'
+
+def cover_scene(en):
+    t=lambda zh,us:us if en else zh
+    index=[]
+    base=('../' if en else '')+'assets/'
+    for i,c in enumerate(CITIES):
+        current='true' if i==0 else 'false'
+        index.append(f"""<button class="pick" type="button" data-place="{c}" data-lead="{OPENINGS[c][en]}" data-to="{local(en,'',en,c)}" data-start="{t('展开'+NAMES[c]+'卷','Begin in '+c.capitalize())}" aria-pressed="{current}">
+          <i>0{i+1}</i><span>{t(NAMES[c],c.capitalize())}</span><small>{title(en,c)}</small></button>""")
+    return f"""
+<section class="frontispiece" data-view="hangzhou" aria-label="{t('三城画卷','Painted journeys')}">
+  <picture class="cover-print"><source media="(max-aspect-ratio:83/100)" srcset="{base}scroll/hangzhou-opening-portrait.webp"><img src="{base}scroll/hangzhou-opening.webp" alt="{t('石桥旁的红伞，山间的塔与落日。','A red umbrella, a stone bridge and a hilltop pagoda in the light of sunset.')}" fetchpriority="high"></picture>
+  <div class="surface"><canvas class="vista" aria-hidden="true"></canvas></div>
+  <div class="invitation">
+    <div class="byline"><i></i>{t('三城游记 &nbsp;·&nbsp; 互动长卷','AN INTERACTIVE TRAVELOGUE')}<i></i></div>
+    {plate(en,'')}
+    <p id="invitation-line" aria-live="polite">{OPENINGS['hangzhou'][en]}</p>
+    <div class="entry"><a class="action" id="depart" href="{local(en,'',en,'hangzhou')}"><span>{t('展开杭州卷','Begin in Hangzhou')}</span>{ico('arrow')}</a>
+    </div>
+  </div>
+  <div class="cover-dock">
+    <div class="select-city" role="group" aria-label="{t('切换画面','Preview another city')}">{''.join(index)}</div>
+    <div class="cover-keys">{panel_control('cover-back','back',t('上一城','Previous city'))}{panel_control('cover-next','arrow',t('下一城','Next city'))}</div>
+  </div>
+</section>"""
+
+def community(en):
+    t=lambda zh,us:us if en else zh
+    docs=GIT+'/blob/main/CONTRIBUTING'+('.en' if en else '')+'.md'
+    paths=[('01',t('纠正一条信息','Correct a detail'), t('附上官方链接和生效日，帮大家分清限价与售价、闭馆与停止入馆。','Bring a public source and an effective date. Help separate price caps from prices, or last entry from closing.'),GIT+'/issues/new?template=correction.yml'),
+           ('02',t('写下一座城','Suggest a city'), t('说说你在路上犹豫的那一分钟。再给一个选择，看看故事会走向哪里。','Tell us about a moment when you hesitated on a trip. What would the other choice have changed?'),GIT+'/discussions/categories/ideas'),
+           ('03',t('改画卷，改代码','Work on the scroll'),t('从一句译文、一次键盘操作或一个边界测试开始。贡献指南里有本地预览步骤。','Start with a translation, a keyboard interaction or a test. The guide shows how to preview your changes.'),docs)]
+    steps=''.join(f'<a href="{url}"><i>{num}</i><h3>{name}{ico("out")}</h3><p>{note}</p></a>' for num,name,note,url in paths)
+    return f"""
+<section id="community" class="commons" aria-labelledby="contribute-heading">
+  <div class="page-width">
+    <div class="commons-title"><div class="byline"><i></i>{t('开源共建','OPEN COMMUNITY')}</div>
+    <h2 id="contribute-heading">{t('下一卷，一起写','The next city is yours')}</h2>
+    <p>{t('你在路上遇到的一个小难题，也许就是下一卷的开头。','A small dilemma on your last trip could open our next story.')}</p></div>
+    <div class="ways">{steps}</div>
+    <div class="terms"><p>{t('GitHub 上的讨论和提交会公开，请隐去个人行程与票证信息。原创软件代码采用 MIT 许可，插画与资料的使用范围见来源说明。','GitHub submissions are public. Leave out personal itineraries and ticket details. Original code uses MIT. See the source notes for art and data rights.')}</p>{link(GIT,t('打开项目','View on GitHub'))}</div>
+  </div>
+</section>"""
+
+def walk(en,city):
+    t=lambda zh,us:us if en else zh
+    names=t(('开卷','出发','岔路','再选','抵达','手札'),('Open','Depart','A choice','A turn','Arrive','Journal'))
+    points=''.join(f'<button type="button" data-step="{i}" aria-label="{i+1} · {name}" title="{name}"><i></i></button>' for i,name in enumerate(names))
+    scenes=[SCENES[city],*VIEWS[city]]
+    details=''.join(f'<span data-plate="{i}" data-name="{s[en]}">{s[en+2]}</span>' for i,s in enumerate(scenes))
+    return f"""
+  <div class="surface"><canvas class="vista" aria-hidden="true"></canvas></div>
+  <div class="reader" hidden>
+    <div class="roadhead">
+      <a href="{local(en,city,en,'')}" class="return">{ico('back')} {t(NAMES[city],city.capitalize())}<i></i><span>{title(en,city)}</span></a>
+      <a href="#story" class="to-study">{t('直接试算','To the experiment')}{ico('down')}</a>
+    </div>
+    <div class="passage-copy">
+      <div class="byline"><i></i><span id="chapter-no"></span><span id="memory"></span></div>
+      <h2 id="chapter-title" tabindex="-1"></h2>
+      <p id="chapter-line"></p>
+      <div class="responses" id="responses"></div>
+      <p class="fine" id="fine"></p>
+    </div>
+    <div class="screen-only" role="status" id="page-live"></div>
+    <div class="routebar">
+      <div class="index-strip"><span id="folio-num">01</span>
+        <div class="stops" role="group" aria-label="{t('画卷章节','Chapters')}"><s></s><b></b>{points}</div><span>06</span>
+      </div>
+      <div class="advance"><button id="prior" aria-label="{t('上一幕','Previous scene')}">{ico('back')}</button>
+        <button id="forward"><span>{t("向下展开","Scroll to begin")}</span>{ico("arrow")}</button>
+      </div>
+    </div>
+    <div class="screen-only">{details}</div>
+    <button class="glint" id="inspect" aria-label="{t('看画中细节','Inspect the painting')}" data-show="art">{ico('pin')}<span></span></button>
+  </div>"""
 
 def hero(en,city):
     t=lambda zh,us:us if en else zh
@@ -148,23 +258,31 @@ def hero(en,city):
     bg=image+city
     extras=image+EXTRAS[city]+'.svg'
     return f"""
-<section class="hero">
+<section class="journey" id="journey" aria-label="{t('互动游记','Interactive travelogue')}">
+<div class="hero">
   <picture class="painting">
     <source media="(max-aspect-ratio: 18/25)" srcset="{bg}-phone.webp">
     <source media="(max-aspect-ratio: 5/4)" srcset="{bg}-tall.webp">
     <img src="{bg}-s.webp" srcset="{bg}-s.webp 1600w, {bg}.webp 2656w" sizes="100vw" fetchpriority="high" width="1600" height="930" alt="{tag[2+en]}">
   </picture>
   <img class="vessel" src="{extras}" alt="">
+{walk(en,city)}
   <div class="intro">
     <div class="folio"><span>0{CITIES.index(city)+1}</span><i></i>{city.upper()} &nbsp;·&nbsp; {t(tag[0],tag[1])}</div>
     {plate(en,city)}
-    <p>{DESCRIPTIONS[city][en]}</p>
-    <a href="#story" class="action">{CTA[city][en]}{ico('down')}</a>
+    <p>{LEADS[city][en]}</p>
+    <div class="entry"><button class="action" id="set-out" hidden>{t('入画同行','Step inside')}{ico('arrow')}</button>
+        <a href="#story" class="subtle">{t('直接试算','Skip to the experiment')}{ico('down')}</a></div>
   </div>
   <div class="scene-controls">
-    <button class="show-plate" data-show="art">{ico('enlarge')}{t("看画卷","Explore the print")}</button>
-    <button data-show="share">{ico('share')}{t("分享","Share")}</button>
+    {panel_control('sound','ear',t('环境音','Sound'),True)}
+    {panel_control('calm','motion',t('减少动态','Reduce motion'),True)}
+    <button id="travel" type="button" aria-pressed="false" hidden>{ico('play')}{ico('pause')}<span>{t('自动展卷','Play the scroll')}</span></button>
+    {panel_control('watch','eye',t('只看风景','Scenery only'),True)}
+    <button class="show-plate" data-show="art" title="{t('看画卷','Explore the print')}" aria-label="{t('看画卷','Explore the print')}">{ico('enlarge')}<span>{t("看画卷","Explore the print")}</span></button>
+    <button data-show="share" title="{t('分享','Share')}" aria-label="{t('分享','Share')}">{ico('share')}<span>{t("分享","Share")}</span></button>
   </div>
+</div>
 </section>"""
 
 def contents(en):
@@ -183,15 +301,16 @@ def contents(en):
     <div class="leaf-bottom"><span>{title(en,city)}</span>{ico("arrow")}</div>
   </a>""")
     return f"""
-<div class="foreword">
-  {plate(en,"")}
-  <p>{DESCRIPTIONS[""][en]}</p>
+{cover_scene(en)}
+<div class="foreword" id="choose">
+  <h2>{t("你想去哪一座城？","Where will you go?")}</h2>
+  <p>{t("沿路做两次选择，或只看风景。抵达时，给自己留一张明信片。","Make two choices or simply watch the scenery. Keep a postcard at the end.")}</p>
 </div>
-<div id="choose" class="triptych">{''.join(links)}
+<div class="triptych">{''.join(links)}
 </div>
 <section class="about">
    <h2>{t("翻开 AI 的行程单","Inside an AI itinerary")}</h2>
-   <p>{t("人还没出发，行程单上的时间就排满了。要是上一站和下一站之间没有留够走路的时间呢？票价只查到了上限呢？这三幅画卷里，你可以改动一个数字，看看哪些结论还能成立。","The plan looks tidy. But did it leave enough time to walk? Do two price caps tell you what you’ll pay? Change a number in each story and see which conclusions still hold.")}</p>
+   <p>{t("桥上的晚霞，小店里的一碗汤，角楼上落下的雪。行程单没有写进这些事，路上的人却要做决定。走完一卷，试着改一个数字，看看原来的计划还能不能成行。","Light on a bridge. A bowl of soup. A dusting of snow on a roof. None of them appear on the itinerary, but each gives you a choice. At the end of the scroll, change a number to see what the plan can bear.")}</p>
    <p>{t("杭州从两份 AI 行程出发。厦门和北京先读公开的票价或入馆规则，再用独立的行程实验追问，信息不全时我们究竟能判断什么。","Hangzhou starts with two AI itineraries. Xiamen and Beijing open with public pricing or admission rules, then use separate experiments to ask what we can still tell when information is missing.")}</p>
    {link(GIT,t("查看方法和数据","Read the methods and data"))}
 </section>"""
@@ -419,9 +538,10 @@ def dialogs(en,city):
         options+=f'<button type="button" data-detail="{x},{y},{z}" aria-pressed="false">{label[en]}</button>'
     close=f'<button class="shut" type="button" data-close aria-label="{t("关闭","Close")}">{ico("close")}</button>'
     disclaimer=t("风景为艺术合景，地标位置和距离经过取舍。","An illustrated composite with compressed distances.")
+    plates=''.join(f'<button type="button" data-sheet="{i}" aria-pressed="{str(not i).lower()}">{s[en]}</button>' for i,s in enumerate([SCENES[city],*VIEWS[city]]))
     return f"""
 <dialog id="art" aria-labelledby="art-title">
-  <div class="art-head"><h2 id="art-title">{SCENES[city][en]}</h2>{close}</div>
+  <div class="art-head"><h2 id="art-title" class="screen-only">{t('三幅画卷','Three prints')}</h2><div class="options sheets" role="group" aria-label="{t('选择画面','Choose a print')}">{plates}</div>{close}</div>
   <div class="scene-frame"><div class="full-print"><img class="gallery" width="2656" height="1544" data-src="{assets}{city}.webp" alt="{SCENES[city][2+en]}"><img class="vessel" src="{assets}{EXTRAS[city]}.svg" alt=""></div></div>
   <div class="art-foot"><p>{disclaimer}</p><div class="options">{options}</div></div>
 </dialog>
@@ -434,15 +554,24 @@ def dialogs(en,city):
     <a href="{assets}share/{pageslug(en,city)}-poster.png" download>{ico("download")}{t("保存海报","Save poster")}</a>
   </div>
   <div id="copy-message" role="status"></div>
+</dialog>
+<dialog id="postcard" aria-labelledby="postcard-title">
+  <div class="art-head"><h2 id="postcard-title">{t("寄给自己的明信片","A postcard to yourself")}</h2>{close}</div>
+  <canvas width="1600" height="1080" role="img" aria-label="{t('旅行手札','Travel journal')}"></canvas>
+  <div class="inscription">
+    <label for="own-words">{t('哪一刻影响了你的心情？','What stayed with you?')}</label>
+    <input id="own-words" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" maxlength="48" placeholder="{t('可选，给自己留一句话','Optional note to yourself')}">
+  </div>
+  <div class="save-line"><p id="card-status" role="status">{t("只在本机制作。","Made on your device.")}</p><button type="button" id="save-card">{ico('download')}{t('保存明信片','Save postcard')}</button></div>
 </dialog>"""
 
 def render(en,city):
     t=lambda zh,us:us if en else zh
     html=frame(en,city)
     if city:
-        html+=hero(en,city)+experiment(en,city)+study(en,city)+notes(en,city)+exit_panel(en,city)
+        html+=hero(en,city)+experiment(en,city)+study(en,city)+notes(en,city)+community(en)+exit_panel(en,city)
     else:
-        html+=contents(en)
+        html+=contents(en)+community(en)
     legal=t("行程含 AI 生成内容。分析、文字和插画有 AI 辅助。画面为艺术合景。","AI-generated plans and AI-assisted analysis, writing and illustration. Scenes are artistic composites.")
     html+=f"""
 </main>

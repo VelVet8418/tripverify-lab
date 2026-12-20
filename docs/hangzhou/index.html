@@ -26,35 +26,73 @@
   <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/brush.woff2">
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/journey.css">
   <noscript><style>.scene-controls,.range,.ends,.console .options,.mask-control,.share-row button{display:none}.field{margin-bottom:1em}</style></noscript>
   <script src="../assets/math.js" defer></script>
   <script src="../assets/site.js" defer></script>
+  <script src="../assets/journey-model.js" defer></script>
+  <script src="../assets/painting.js" defer></script>
+  <script src="../assets/studio.js" defer></script>
+  <script src="../assets/journey.js" defer></script>
 </head>
-<body data-city="hangzhou">
+<body data-city="hangzhou" data-assets="../assets/">
 <a class="skip" href="#story">跳至正文</a>
 <header class="mast">
   <a class="brand" aria-label="三城首页" href="../index.html"><img width="42" height="42" src="../assets/mark.svg" alt="">TripVerify<span>Lab</span></a>
   <nav class="places" aria-label="城市"><a aria-current="page" href="./index.html">杭州</a><a href="../xiamen/index.html">厦门</a><a href="../beijing/index.html">北京</a></nav>
-  <div class="utilities"><a href="../en/hangzhou/index.html" class="language" lang="en" hreflang="en" aria-label="English edition"><svg class="icon globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.3" ry="9"/><path d="M3 12h18"/></svg>EN</a><a class="git" href="https://github.com/VelVet8418/tripverify-lab">GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  <div class="utilities"><a class="join" href="#community" aria-label="参与共建"><svg class="icon people" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2M17 3a4 4 0 0 1 0 8m2 3q3 1 3 6"/></svg><span>参与共建</span></a><a href="../en/hangzhou/index.html" class="language" lang="en" hreflang="en" aria-label="English edition"><svg class="icon globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.3" ry="9"/><path d="M3 12h18"/></svg>EN</a><a class="git" href="https://github.com/VelVet8418/tripverify-lab">GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 </header>
 <main>
-<section class="hero">
+<section class="journey" id="journey" aria-label="互动游记">
+<div class="hero">
   <picture class="painting">
     <source media="(max-aspect-ratio: 18/25)" srcset="../assets/hangzhou-phone.webp">
     <source media="(max-aspect-ratio: 5/4)" srcset="../assets/hangzhou-tall.webp">
     <img src="../assets/hangzhou-s.webp" srcset="../assets/hangzhou-s.webp 1600w, ../assets/hangzhou.webp 2656w" sizes="100vw" fetchpriority="high" width="1600" height="930" alt="湖上有一叶摇橹船，夕阳照在石桥、塔和层叠的山脊上。">
   </picture>
   <img class="vessel" src="../assets/boat.svg" alt="">
+
+  <div class="surface"><canvas class="vista" aria-hidden="true"></canvas></div>
+  <div class="reader" hidden>
+    <div class="roadhead">
+      <a href="../index.html" class="return"><svg class="icon back" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg> 杭州<i></i><span>借五分钟</span></a>
+      <a href="#story" class="to-study">直接试算<svg class="icon down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+    </div>
+    <div class="passage-copy">
+      <div class="byline"><i></i><span id="chapter-no"></span><span id="memory"></span></div>
+      <h2 id="chapter-title" tabindex="-1"></h2>
+      <p id="chapter-line"></p>
+      <div class="responses" id="responses"></div>
+      <p class="fine" id="fine"></p>
+    </div>
+    <div class="screen-only" role="status" id="page-live"></div>
+    <div class="routebar">
+      <div class="index-strip"><span id="folio-num">01</span>
+        <div class="stops" role="group" aria-label="画卷章节"><s></s><b></b><button type="button" data-step="0" aria-label="1 · 开卷" title="开卷"><i></i></button><button type="button" data-step="1" aria-label="2 · 出发" title="出发"><i></i></button><button type="button" data-step="2" aria-label="3 · 岔路" title="岔路"><i></i></button><button type="button" data-step="3" aria-label="4 · 再选" title="再选"><i></i></button><button type="button" data-step="4" aria-label="5 · 抵达" title="抵达"><i></i></button><button type="button" data-step="5" aria-label="6 · 手札" title="手札"><i></i></button></div><span>06</span>
+      </div>
+      <div class="advance"><button id="prior" aria-label="上一幕"><svg class="icon back" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
+        <button id="forward"><span>向下展开</span><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="screen-only"><span data-plate="0" data-name="湖山暮色">湖上有一叶摇橹船，夕阳照在石桥、塔和层叠的山脊上。</span><span data-plate="1" data-name="石桥晚霞">红伞走过石桥，晚霞映入湖中。</span><span data-plate="2" data-name="三潭月色">湖心三座小石塔映着月光，岸上亭中亮起了灯。</span></div>
+    <button class="glint" id="inspect" aria-label="看画中细节" data-show="art"><svg class="icon pin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="m12 1 2 9 9 2-9 2-2 9-2-9-9-2 9-2Z" fill="currentColor" stroke="none"/></svg><span></span></button>
+  </div>
   <div class="intro">
     <div class="folio"><span>01</span><i></i>HANGZHOU &nbsp;·&nbsp; 湖山暮色</div>
     <h1 class="lettering"><span>借五分钟</span><span class="seal" lang="zh-CN" aria-hidden="true">杭州</span></h1>
-    <p>每段多留五分钟，两天还排得下吗？</p>
-    <a href="#story" class="action">重排行程<svg class="icon down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+    <p>晚霞只停一会儿。你愿意为它，向下一站借五分钟吗？</p>
+    <div class="entry"><button class="action" id="set-out" hidden>入画同行<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        <a href="#story" class="subtle">直接试算<svg class="icon down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a></div>
   </div>
   <div class="scene-controls">
-    <button class="show-plate" data-show="art"><svg class="icon enlarge" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>看画卷</button>
-    <button data-show="share"><svg class="icon share" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/></svg>分享</button>
+    <button type="button" id="sound" aria-label="环境音" title="环境音" aria-pressed="false"><svg class="icon ear" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-8v6"/></svg><span>环境音</span></button>
+    <button type="button" id="calm" aria-label="减少动态" title="减少动态" aria-pressed="false"><svg class="icon motion" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a2 2 0 1 0-2-2M4 16h9a3 3 0 1 1-3 3"/></svg><span>减少动态</span></button>
+    <button id="travel" type="button" aria-pressed="false" hidden><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l13 8-13 8Z"/></svg><svg class="icon pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg><span>自动展卷</span></button>
+    <button type="button" id="watch" aria-label="只看风景" title="只看风景" aria-pressed="false"><svg class="icon eye" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><span>只看风景</span></button>
+    <button class="show-plate" data-show="art" title="看画卷" aria-label="看画卷"><svg class="icon enlarge" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>看画卷</span></button>
+    <button data-show="share" title="分享" aria-label="分享"><svg class="icon share" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/></svg><span>分享</span></button>
   </div>
+</div>
 </section>
 <section id="story" class="story page-width">
   <div class="intro-note">
@@ -104,6 +142,15 @@
     </details>
   </div>
 </section>
+<section id="community" class="commons" aria-labelledby="contribute-heading">
+  <div class="page-width">
+    <div class="commons-title"><div class="byline"><i></i>开源共建</div>
+    <h2 id="contribute-heading">下一卷，一起写</h2>
+    <p>你在路上遇到的一个小难题，也许就是下一卷的开头。</p></div>
+    <div class="ways"><a href="https://github.com/VelVet8418/tripverify-lab/issues/new?template=correction.yml"><i>01</i><h3>纠正一条信息<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>附上官方链接和生效日，帮大家分清限价与售价、闭馆与停止入馆。</p></a><a href="https://github.com/VelVet8418/tripverify-lab/discussions/categories/ideas"><i>02</i><h3>写下一座城<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>说说你在路上犹豫的那一分钟。再给一个选择，看看故事会走向哪里。</p></a><a href="https://github.com/VelVet8418/tripverify-lab/blob/main/CONTRIBUTING.md"><i>03</i><h3>改画卷，改代码<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>从一句译文、一次键盘操作或一个边界测试开始。贡献指南里有本地预览步骤。</p></a></div>
+    <div class="terms"><p>GitHub 上的讨论和提交会公开，请隐去个人行程与票证信息。原创软件代码采用 MIT 许可，插画与资料的使用范围见来源说明。</p><a class="outside" href="https://github.com/VelVet8418/tripverify-lab">打开项目<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </div>
+</section>
 <div class="share-row page-width">
   <a href="../assets/share/hangzhou-poster.png" download><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M3 16v5h18v-5"/></svg>保存海报</a>
   <button data-show="share"><svg class="icon share" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/></svg>分享这座城</button>
@@ -120,7 +167,7 @@
   <div><a class="outside" href="https://github.com/VelVet8418/tripverify-lab/blob/main/SOURCES.md">来源与许可<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="outside" href="https://github.com/VelVet8418/tripverify-lab">GitHub<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 </footer>
 <dialog id="art" aria-labelledby="art-title">
-  <div class="art-head"><h2 id="art-title">湖山暮色</h2><button class="shut" type="button" data-close aria-label="关闭"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="art-head"><h2 id="art-title" class="screen-only">三幅画卷</h2><div class="options sheets" role="group" aria-label="选择画面"><button type="button" data-sheet="0" aria-pressed="true">湖山暮色</button><button type="button" data-sheet="1" aria-pressed="false">石桥晚霞</button><button type="button" data-sheet="2" aria-pressed="false">三潭月色</button></div><button class="shut" type="button" data-close aria-label="关闭"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
   <div class="scene-frame"><div class="full-print"><img class="gallery" width="2656" height="1544" data-src="../assets/hangzhou.webp" alt="湖上有一叶摇橹船，夕阳照在石桥、塔和层叠的山脊上。"><img class="vessel" src="../assets/boat.svg" alt=""></div></div>
   <div class="art-foot"><p>风景为艺术合景，地标位置和距离经过取舍。</p><div class="options"><button type="button" data-detail="0.5,0.5,1" aria-pressed="true">全景</button><button type="button" data-detail="0.34,0.627,2.5" aria-pressed="false">湖上石桥</button><button type="button" data-detail="0.833,0.32,2.25" aria-pressed="false">山间塔影</button></div></div>
 </dialog>
@@ -133,6 +180,15 @@
     <a href="../assets/share/hangzhou-poster.png" download><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M3 16v5h18v-5"/></svg>保存海报</a>
   </div>
   <div id="copy-message" role="status"></div>
+</dialog>
+<dialog id="postcard" aria-labelledby="postcard-title">
+  <div class="art-head"><h2 id="postcard-title">寄给自己的明信片</h2><button class="shut" type="button" data-close aria-label="关闭"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <canvas width="1600" height="1080" role="img" aria-label="旅行手札"></canvas>
+  <div class="inscription">
+    <label for="own-words">哪一刻影响了你的心情？</label>
+    <input id="own-words" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" maxlength="48" placeholder="可选，给自己留一句话">
+  </div>
+  <div class="save-line"><p id="card-status" role="status">只在本机制作。</p><button type="button" id="save-card"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M3 16v5h18v-5"/></svg>保存明信片</button></div>
 </dialog>
 </body>
 </html>

@@ -4,9 +4,17 @@
 
 [![杭州西湖、厦门鹭江与北京故宫角楼的三幅插画](docs/assets/share/cities.jpg)](https://velvet8418.github.io/tripverify-lab/)
 
-两份 AI 行程，所有景点都在营业时间内。其中一份却有六段路，上一站刚结束，下一站就得到了。
+你在桥上停了五分钟看晚霞，茶馆里的朋友要等多久？一碗热汤、一次停步，也可能改变整段旅程。
 
-在杭州，试试多给每一段路五分钟。在厦门，拿 50 元去买两张票。在北京，把午门前的钟拨回十分钟。每一页都能改数值、看局部、保存海报。试算后点「分享」，朋友打开链接就能看到你选的条件。
+选一座城，沿画卷滚动、左右拖动，或用方向键逐幕前进。可以做两次选择，也可以点「只看风景」再点「自动展卷」，用约 42 秒看完一座城。轻触画面或滚动即可暂停。抵达时，给自己留一张有风景、选择和寄语的明信片。声音默认关闭，减少动态模式下逐幕切换。
+
+**心情由你自己记录。** 选择、心情和寄语只留在当前页面，关闭或刷新后不再保留。下载的图片会包含你选填的内容。试算后点「分享」，链接只带试算数字。站点不设访客账户、统计脚本或问卷后端。
+
+[参与共建](CONTRIBUTING.md) · [提议下一座城](https://github.com/VelVet8418/tripverify-lab/discussions/categories/ideas) · [纠正一条资料](https://github.com/VelVet8418/tripverify-lab/issues/new?template=correction.yml) · [下载离线版](https://github.com/VelVet8418/tripverify-lab/releases/latest)
+
+## 从故事走到试算
+
+三个故事都是创作，画面经过合景处理。下方的试算使用注明出处的资料或研究题设。杭州的两份 AI 行程里，景点都在开放时段内，其中一份却有六段路没留一分钟。可以从「直接试算」进入，或从这里改动一个条件。
 
 | 画卷 | 试一下 | 竖版海报 |
 | --- | --- | --- |
@@ -40,7 +48,7 @@ python tools/check_tables.py
 python tools/missing_hours.py data/group-inventory.csv --k 3
 python tools/build_site.py --check
 python -m unittest discover -s tests
-node --test tests/math.test.js
+node --test tests/math.test.js tests/journey.test.js
 ```
 
 - [汇总数据说明](data/README.md)列出分组、时间约束和可以重算的范围。表格不含原始行程，无法据此重建逐站记录。

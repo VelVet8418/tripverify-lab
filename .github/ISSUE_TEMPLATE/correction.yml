@@ -1,0 +1,35 @@
+name: 资料纠错 · Source correction
+description: 补充票价、开放时间、地标或其他可查证的资料。 Correct a verifiable fact.
+title: "[Source] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: 请勿粘贴票证、预订记录或个人信息。 Keep tickets, bookings and personal data private.
+  - type: input
+    id: location
+    attributes:
+      label: 城市与页面 · City and page
+      placeholder: 厦门 / Xiamen
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: 目前的表述与建议修改 · Current and suggested wording
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 可公开查阅的原始来源 · Primary public source URL
+      placeholder: "https://"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 适用日期、对象和仍不确定的部分 · Dates, scope and limits
+      description: 请注明是否影响原示例日期。 Does this apply to the original visit date?
+    validations:
+      required: true

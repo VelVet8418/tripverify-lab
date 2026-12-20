@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>行路有时 | TripVerify Lab</title>
-  <meta name="description" content="三座城，三个临出发才会想到的问题。">
+  <meta name="description" content="走过杭州、厦门与北京。路上的一次选择，会改变抵达时的心情吗？">
   <meta name="theme-color" content="#f8f5eb">
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="https://velvet8418.github.io/tripverify-lab/">
@@ -13,7 +13,7 @@
   <link rel="alternate" hreflang="x-default" href="https://velvet8418.github.io/tripverify-lab/">
   <meta property="og:site_name" content="TripVerify Lab">
   <meta property="og:title" content="行路有时 | TripVerify Lab">
-  <meta property="og:description" content="三座城，三个临出发才会想到的问题。">
+  <meta property="og:description" content="走过杭州、厦门与北京。路上的一次选择，会改变抵达时的心情吗？">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://velvet8418.github.io/tripverify-lab/">
@@ -26,23 +26,47 @@
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/brush.woff2">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/journey.css">
   <noscript><style>.scene-controls,.range,.ends,.console .options,.mask-control,.share-row button{display:none}.field{margin-bottom:1em}</style></noscript>
   <script src="assets/math.js" defer></script>
   <script src="assets/site.js" defer></script>
+  <script src="assets/journey-model.js" defer></script>
+  <script src="assets/painting.js" defer></script>
+  <script src="assets/studio.js" defer></script>
+  <script src="assets/journey.js" defer></script>
 </head>
-<body data-city="">
+<body data-city="" data-assets="assets/">
 <a class="skip" href="#choose">跳至正文</a>
 <header class="mast">
   <a class="brand" aria-label="三城首页" href="./index.html"><img width="42" height="42" src="assets/mark.svg" alt="">TripVerify<span>Lab</span></a>
   <nav class="places" aria-label="城市"><a href="hangzhou/index.html">杭州</a><a href="xiamen/index.html">厦门</a><a href="beijing/index.html">北京</a></nav>
-  <div class="utilities"><a href="en/index.html" class="language" lang="en" hreflang="en" aria-label="English edition"><svg class="icon globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.3" ry="9"/><path d="M3 12h18"/></svg>EN</a><a class="git" href="https://github.com/VelVet8418/tripverify-lab">GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  <div class="utilities"><a class="join" href="#community" aria-label="参与共建"><svg class="icon people" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2M17 3a4 4 0 0 1 0 8m2 3q3 1 3 6"/></svg><span>参与共建</span></a><a href="en/index.html" class="language" lang="en" hreflang="en" aria-label="English edition"><svg class="icon globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.3" ry="9"/><path d="M3 12h18"/></svg>EN</a><a class="git" href="https://github.com/VelVet8418/tripverify-lab">GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 </header>
 <main>
-<div class="foreword">
-  <h1 class="lettering"><span>行路有时</span><span class="seal" lang="zh-CN" aria-hidden="true">三城</span></h1>
-  <p>三座城，三个临出发才会想到的问题。</p>
+
+<section class="frontispiece" data-view="hangzhou" aria-label="三城画卷">
+  <picture class="cover-print"><source media="(max-aspect-ratio:83/100)" srcset="assets/scroll/hangzhou-opening-portrait.webp"><img src="assets/scroll/hangzhou-opening.webp" alt="石桥旁的红伞，山间的塔与落日。" fetchpriority="high"></picture>
+  <div class="surface"><canvas class="vista" aria-hidden="true"></canvas></div>
+  <div class="invitation">
+    <div class="byline"><i></i>三城游记 &nbsp;·&nbsp; 互动长卷<i></i></div>
+    <h1 class="lettering"><span>行路有时</span><span class="seal" lang="zh-CN" aria-hidden="true">三城</span></h1>
+    <p id="invitation-line" aria-live="polite">如果走慢五分钟，你会看见什么？</p>
+    <div class="entry"><a class="action" id="depart" href="hangzhou/index.html"><span>展开杭州卷</span><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+  <div class="cover-dock">
+    <div class="select-city" role="group" aria-label="切换画面"><button class="pick" type="button" data-place="hangzhou" data-lead="如果走慢五分钟，你会看见什么？" data-to="hangzhou/index.html" data-start="展开杭州卷" aria-pressed="true">
+          <i>01</i><span>杭州</span><small>借五分钟</small></button><button class="pick" type="button" data-place="xiamen" data-lead="两张门票，还是一碗热汤？" data-to="xiamen/index.html" data-start="展开厦门卷" aria-pressed="false">
+          <i>02</i><span>厦门</span><small>两张门票</small></button><button class="pick" type="button" data-place="beijing" data-lead="等雪落满屋檐，还来得及吗？" data-to="beijing/index.html" data-start="展开北京卷" aria-pressed="false">
+          <i>03</i><span>北京</span><small>午门之前</small></button></div>
+    <div class="cover-keys"><button type="button" id="cover-back" aria-label="上一城" title="上一城"><svg class="icon back" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg><span>上一城</span></button><button type="button" id="cover-next" aria-label="下一城" title="下一城"><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg><span>下一城</span></button></div>
+  </div>
+</section>
+<div class="foreword" id="choose">
+  <h2>你想去哪一座城？</h2>
+  <p>沿路做两次选择，或只看风景。抵达时，给自己留一张明信片。</p>
 </div>
-<div id="choose" class="triptych">
+<div class="triptych">
   <a class="leaf hangzhou" href="hangzhou/index.html">
     <picture><source media="(min-width:681px)" srcset="assets/hangzhou-leaf.webp"><img class="city-art" width="1600" height="930" src="assets/hangzhou-s.webp" alt=""></picture>
     <img class="mini-vessel" src="assets/boat.svg" alt="">
@@ -67,9 +91,18 @@
 </div>
 <section class="about">
    <h2>翻开 AI 的行程单</h2>
-   <p>人还没出发，行程单上的时间就排满了。要是上一站和下一站之间没有留够走路的时间呢？票价只查到了上限呢？这三幅画卷里，你可以改动一个数字，看看哪些结论还能成立。</p>
+   <p>桥上的晚霞，小店里的一碗汤，角楼上落下的雪。行程单没有写进这些事，路上的人却要做决定。走完一卷，试着改一个数字，看看原来的计划还能不能成行。</p>
    <p>杭州从两份 AI 行程出发。厦门和北京先读公开的票价或入馆规则，再用独立的行程实验追问，信息不全时我们究竟能判断什么。</p>
    <a class="outside" href="https://github.com/VelVet8418/tripverify-lab">查看方法和数据<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</section>
+<section id="community" class="commons" aria-labelledby="contribute-heading">
+  <div class="page-width">
+    <div class="commons-title"><div class="byline"><i></i>开源共建</div>
+    <h2 id="contribute-heading">下一卷，一起写</h2>
+    <p>你在路上遇到的一个小难题，也许就是下一卷的开头。</p></div>
+    <div class="ways"><a href="https://github.com/VelVet8418/tripverify-lab/issues/new?template=correction.yml"><i>01</i><h3>纠正一条信息<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>附上官方链接和生效日，帮大家分清限价与售价、闭馆与停止入馆。</p></a><a href="https://github.com/VelVet8418/tripverify-lab/discussions/categories/ideas"><i>02</i><h3>写下一座城<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>说说你在路上犹豫的那一分钟。再给一个选择，看看故事会走向哪里。</p></a><a href="https://github.com/VelVet8418/tripverify-lab/blob/main/CONTRIBUTING.md"><i>03</i><h3>改画卷，改代码<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>从一句译文、一次键盘操作或一个边界测试开始。贡献指南里有本地预览步骤。</p></a></div>
+    <div class="terms"><p>GitHub 上的讨论和提交会公开，请隐去个人行程与票证信息。原创软件代码采用 MIT 许可，插画与资料的使用范围见来源说明。</p><a class="outside" href="https://github.com/VelVet8418/tripverify-lab">打开项目<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </div>
 </section>
 </main>
 <footer>
