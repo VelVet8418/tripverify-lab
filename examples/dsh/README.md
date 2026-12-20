@@ -1,6 +1,6 @@
 # 同一个退出码，两种完全不同的结果
 
-[中文练习](https://velvet8418.github.io/tripverify-lab/dsh/) · [Play in English](https://velvet8418.github.io/tripverify-lab/en/dsh/) · [English instructions](README.en.md) · [分享反例](https://github.com/VelVet8418/tripverify-lab/discussions/categories/show-and-tell)
+[中文练习](https://velvet8418.github.io/tripverify-lab/dsh/) · [Play in English](https://velvet8418.github.io/tripverify-lab/en/dsh/) · [English instructions](README.en.md) · [分享反例](https://github.com/VelVet8418/tripverify-lab/discussions/4)
 
 两条命令都返回 1。TripVerify 交付了一份明确的预算超支报告。cite-or-die 找不到指定编号，无法给出判词。你会重试哪条？这个非官方 DeepSeek Harness（DSH）练习记录了真实宿主如何传递两条命令的结果。
 
@@ -44,3 +44,7 @@ python -X utf8 score.py capture-rc2.json
 3. [评分器](score.py) 针对这组固定题核对报告状态、引文判词和预期错误。保存摘要可以被编辑。独立验证应重跑前一步。
 
 2026-12-20，Windows x64。两版宿主各自运行同一批八例。模型消息由[本地模拟服务](https://github.com/deepseek-ai/deepseek-harness/blob/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/packages/test-support/llm-mock-server/src/index.ts)预设。实验只验证命令执行和证据传递，不计入模型准确率。案例受[社区验收讨论](https://github.com/deepseek-ai/deepseek-harness/discussions/16104)启发，没有复跑原帖权限场景。非官方，AI 辅助完成设计、代码、测试与翻译。见[材料来源](../../SOURCES.md)。
+
+## 试试自定义工具
+
+如果你的调度器要直接读取结构化结果，可以对照 [Trip Card 插件](https://github.com/VelVet8418/dsh-verdict-lab/tree/main/trip-card)。在那里，工具自己返回 Python 退出码、报告类型和分项判断。这里通过 PowerShell 运行命令，另做独立复核。两套题的金额和时刻不同，请按各自的题面重算。
