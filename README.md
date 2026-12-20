@@ -30,6 +30,14 @@
 | [厦门 · 两张门票](https://velvet8418.github.io/tripverify-lab/xiamen/) | [把预算调到 55 元](https://velvet8418.github.io/tripverify-lab/xiamen/#try?budget=55)，哪些问题还得另查？ | [中文](docs/assets/share/xiamen-poster.png) · [EN](docs/assets/share/xiamen-en-poster.png) |
 | [北京 · 午门之前](https://velvet8418.github.io/tripverify-lab/beijing/) | [15:25 轮到检票](https://velvet8418.github.io/tripverify-lab/beijing/#try?clock=925)，还够逛两小时吗？ | [中文](docs/assets/share/beijing-poster.png) · [EN](docs/assets/share/beijing-en-poster.png) |
 
+## 同一个退出码，能下同一个结论吗？
+
+第一张票 80 元，预算只有 79 元。一个工具指出超支，另一个没找到你要查的引文。两条命令都返回 1。你会重试哪一条？
+
+[揭开四组证据](https://velvet8418.github.io/tripverify-lab/dsh/) · [English](https://velvet8418.github.io/tripverify-lab/en/dsh/) · [复跑八个例子](examples/dsh/README.md) · [给同伴出一道题](https://github.com/VelVet8418/tripverify-lab/discussions/categories/show-and-tell)
+
+这是独立的非官方 DeepSeek Harness 教学练习。真实命令在两版宿主中运行，模型回复由本地脚本预设。只涉及虚构行程和公开示例。
+
 ## 从一段空档开始
 
 同一天两站之间，下一站开始时刻减上一站结束时刻，至少要容得下行程自报的交通时间。杭州的 A 有 8 段，全部满足。B 有 16 段，7 段不足。保留 B 每天的起止范围、景点顺序和停留时长，给每段交通再加相同的缓冲，可以算出最紧的一站离开放边界还有多少余量。

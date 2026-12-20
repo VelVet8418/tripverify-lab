@@ -1,5 +1,11 @@
 # Sources and reuse
 
+## Two commands, one decision
+
+The [command exercise](examples/dsh/README.en.md) uses four original fictional plans. Its saved summaries come from Windows runs of DeepSeek Harness 0.3.0-rc.2 and 0.3.0-rc.4 with [a loopback test server](https://github.com/deepseek-ai/deepseek-harness/blob/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/packages/test-support/llm-mock-server/src/index.ts), [TripVerify 0.3.0](https://pypi.org/project/tripverify/0.3.0/) and the [cite-or-die example ledger](https://github.com/VelVet8418/cite-or-die/tree/41901a0614ffc6d47b5c9cf0420be3de99465ad9/examples/visa-free-china-2026). The commands ran locally. A script supplied model messages. No live bookings, accounts or personal travel data were used.
+
+This is a community exercise with no affiliation with DeepSeek. AI assisted with the exercise design, code, tests and translation. Upstream source and dependencies are obtained separately under their respective licenses. The two standalone exercise pages are maintained under `docs/dsh/` and `docs/en/dsh/`, independently of the city page generator.
+
 ## Guangzhou · A break in the rain
 
 Guangzhou is an original fictional exercise. The simulated clock starts at 08:40.
