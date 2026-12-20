@@ -10,8 +10,8 @@
 @supports(width:1cqh){.rain-film{width:max(100cqw,172.044cqh);height:auto;aspect-ratio:1600 / 930}}
 .rain-landscape{display:block;width:100%;height:100%;object-fit:cover}
 .rain-stage[data-scene=arcade] .rain-film{transform:translate(-41.5%,-51%) scale(1.22)}
-.rain-stage[data-scene=river] .rain-film{transform:translate(-58%,-51%) scale(1.2)}
-.rain-stage[data-scene=pier] .rain-film,.rain-stage[data-scene=gone] .rain-film{transform:translate(-55%,-48%) scale(1.14)}
+.rain-stage[data-scene=river] .rain-film{transform:translate(-59%,-45%) scale(1.16)}
+.rain-stage[data-scene=pier] .rain-film,.rain-stage[data-scene=gone] .rain-film{transform:translate(-56%,-46%) scale(1.13)}
 .pearl-ferry{position:absolute;top:57.5%;left:62.8%;width:18.7%;height:auto;filter:saturate(.91);transform-origin:50% 75%;animation:crossing 19s ease-in-out infinite alternate;transition:left 3s,opacity 2.4s}
 .rain-stage[data-scene=gone] .pearl-ferry{left:96%;opacity:.2}
 .rain-stage[data-scene=pier] .pearl-ferry{left:64%}
@@ -19,8 +19,8 @@
 .rain-stage.out-of-view .pearl-ferry,.rain-stage.paused .pearl-ferry{animation-play-state:paused}
 .paused .rain-film,.paused .pearl-ferry{transition:none}
 .rain-curtain{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
-.rain-controls{position:absolute;bottom:clamp(15px,2.2vw,45px);right:var(--ed);display:flex;gap:9px}
-.rain-controls button{border:1px solid #fff4ce88;background:#143233ed;color:#fff4d5;display:flex;align-items:center;justify-content:center;gap:.5em;padding:.5em 1.18em;font-size:clamp(13px,1vw,18px);min-height:42px;border-radius:32px}
+.rain-controls{position:absolute;inset:clamp(15px,2.2vw,45px) var(--ed) clamp(15px,2.2vw,45px) clamp(15px,2.2vw,45px);display:flex;gap:9px;align-items:flex-end;justify-content:flex-end;pointer-events:none}
+.rain-controls button{pointer-events:auto;border:1px solid #fff4ce88;background:#143233ed;color:#fff4d5;display:flex;align-items:center;justify-content:center;gap:.5em;padding:.5em 1.18em;font-size:clamp(13px,1vw,18px);min-height:42px;border-radius:32px}
 .rain-controls button[aria-pressed=true],.rain-controls button:hover{color:var(--ink);background:var(--paper)}
 .rain-controls button:focus-visible{outline-color:#ffc463;outline-offset:1px}
 .rain-copy{grid-area:1/1;align-self:center;padding:3.4vw 4.2vw 3.55vw 6.35vw;max-width:100%;min-width:0;z-index:1}
@@ -179,7 +179,7 @@
   .en #rain-mood button{font-size:12px}
   .rain-nav{margin-top:.55em}
 }
-@media(max-width:760px),(max-width:1024px) and (max-aspect-ratio:9/10){
+@media(max-width:760px),(max-aspect-ratio:1/1){
   .guangzhou{--header:62px}
   .rain-stage{display:flex;flex-direction:column;justify-content:flex-start;min-height:unset}
   .rain-window{width:100%;height:clamp(266px,39.5svh,74vw);min-height:0;flex-shrink:0}
@@ -187,7 +187,7 @@
   .rain-copy .lettering{font-size:clamp(58px,14.8vw,105px);margin:.12em 0 .14em -.061em}
   .en .rain-copy .lettering{font-size:clamp(49px,12.38vw,84px);margin:.13em 0 .18em -.02em}
   .en .rain-copy .lettering .seal{font-size:.2em}
-  .rain-controls{right:4.5vw;bottom:12px;gap:7px}
+  .rain-controls{inset:12px 4.5vw 12px 12px;gap:7px}
   .rain-controls button{font-size:12px;min-height:38px;padding:.55em 1.04em}
   .rain-copy .rain-eyebrow,.en .rain-copy .rain-eyebrow{font-size:clamp(11px,2.95vw,14px)}
   .rain-copy .rain-eyebrow{letter-spacing:.1em}
@@ -241,10 +241,15 @@
   #rain-mood button{font-size:12px}
   .rain-choices{font-size:15px}
   .rain-controls button{min-height:35px;font-size:12px}
+  .en #open-guide{padding-inline:.82em;gap:.35em}
   .rain-planner{--pad:7px}
   .en .clock-line{flex-wrap:wrap;row-gap:.32em}
   .rain-examples{font-size:13px}
   .en .sailing{font-size:13px}
+}
+@media(max-width:319px){
+  #open-guide{left:-4px;top:-4px}
+  .en #open-guide{font-size:11px;padding-inline:.63em}
 }
 @media(min-width:611px) and (max-height:524px) and (orientation:landscape){
  .guangzhou{--header:49px}
@@ -260,6 +265,107 @@
  .scene-clock{font-size:12px}
  .rain-nav{margin-top:0}
  .rain-controls{right:3vw;bottom:1em}
+}
+/* Keep the skyline in frame as the window gets narrower. */
+@container (max-aspect-ratio: 1/1){
+  .rain-stage .rain-film{transform:translate(-56%,-50%)}
+}
+@container (max-aspect-ratio: 4/5){
+  .rain-stage .rain-film{transform:translate(-59%,-50%)}
+  .rain-stage[data-scene=river] .rain-film{transform:translate(-59.5%,-46%) scale(1.09)}
+  .rain-stage[data-scene=pier] .rain-film,.rain-stage[data-scene=gone] .rain-film{transform:translate(-59%,-47%) scale(1.06)}
+}
+@container (min-aspect-ratio: 17/10){
+  .rain-stage .rain-film{top:0;transform:translate(-50%,0);transform-origin:50% 0}
+  .rain-stage[data-scene=river] .rain-film{transform:translate(-59%,-2%) scale(1.12)}
+  .rain-stage[data-scene=pier] .rain-film,.rain-stage[data-scene=gone] .rain-film{transform:translate(-55%,-2%) scale(1.08)}
+  .rain-stage[data-scene=arcade] .rain-film{transform:translate(-41.5%,-22%) scale(1.22)}
+}
+#open-guide{position:absolute;top:0;left:0;color:var(--ink);background:#fcf5dfed;border-color:#fdf6df;font-weight:600}
+#open-guide:hover{color:var(--paper);background:var(--ink)}
+#open-guide .icon{font-size:1.15em}
+
+/* A folding field guide. The picture is cropped from the same local print. */
+:root.looking{overflow:hidden}
+#pearl-guide{width:min(1050px,93vw);margin:auto;max-height:92vh;max-height:92dvh;overflow:auto}
+#pearl-guide::backdrop{background:rgb(12 37 36 / 82%);backdrop-filter:blur(7px)}
+.sight-spread{display:grid;grid-template-columns:minmax(0,1fr) clamp(355px,42%,464px)}
+.sight-art{position:relative;overflow:hidden;min-height:clamp(470px,62svh,660px);touch-action:pan-y pinch-zoom;user-select:none;background:#92a398}
+.sight-leaf,.sight-base{position:absolute;left:0;top:0;width:1600px;height:930px;max-width:none;transform-origin:0 0;pointer-events:none}
+.sight-crowns{position:absolute;left:680px;top:40px;width:520px;height:290px;max-width:none}
+#closer{position:absolute;left:15px;bottom:15px;display:flex;align-items:center;gap:.55em;min-height:42px;padding:.51em 1em;border:1px solid #f9f1dca6;border-radius:24px;color:var(--paper);background:#133537f2;font-weight:560;font-size:14px}
+#closer:before{content:'+';font-size:1.35em;font-weight:400;line-height:1;width:.7em}
+#closer[aria-pressed=true]:before{content:'−'}
+#closer:hover{background:var(--paper);color:var(--ink)}
+#closer:focus-visible{outline:3px solid #ffd58d;outline-offset:2px}
+.sight-art.sight-ready .sight-leaf{transition:transform .85s cubic-bezier(.22,.7,.25,1)}
+.sight-page{--gutter:clamp(23px,3.2vw,42px);padding:20px var(--gutter) 26px;min-width:0;display:flex;flex-direction:column}
+.sight-head,.sight-foot{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+.sight-head h2{font:590 20px/1.33 var(--book);letter-spacing:.07em}
+.en .sight-head h2{font-weight:400;font-size:24px;letter-spacing:-.02em}
+#close-guide{flex-shrink:0;width:44px;height:44px;display:grid;place-items:center;margin-right:-10px;font-size:21px}
+.sight-keys{display:grid;grid-template-columns:repeat(4,1fr);font-size:15px;border-block:1px solid var(--rule);margin-top:13px}
+.en .sight-keys{grid-template-columns:1.62fr 1fr .65fr .65fr}
+.sight-keys button{min-height:46px;position:relative}
+.sight-keys button[aria-pressed=true]{color:var(--copper);font-weight:660}
+.sight-keys button[aria-pressed=true]:after{content:'';position:absolute;bottom:-1px;left:15%;right:15%;height:3px;background:currentColor}
+.sight-keys button:focus-visible,#close-guide:focus-visible{outline-offset:-3px}
+.sight-keys button:hover,#close-guide:hover{color:var(--copper)}
+/* Reserve the tallest note so a swipe never shifts the controls. */
+#close-guide .icon{pointer-events:none}
+.sight-notes{display:grid;margin-block:auto;padding:36px 0 29px}
+.sight-note{grid-area:1/1}
+#pearl-guide .sight-note[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+.sight-note .sight-count{color:var(--copper);font-size:14px;font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.sight-note h3{font:570 clamp(38px,4.5vw,58px)/1.2 var(--book);letter-spacing:.04em;margin:.12em 0 .25em}
+.en .sight-note h3{font:400 clamp(30px,3.25vw,42px)/1.04 var(--book);letter-spacing:-.032em;margin:.19em 0 .4em}
+.sight-note p{font-size:17px;line-height:1.85}
+.sight-note a,.sight-thread{display:inline-flex;align-items:center;gap:.41em;font-size:15px;font-weight:590;min-height:42px}
+.sight-note a{margin-top:.52em;color:var(--copper)}
+.sight-note a:hover,.sight-thread:hover{text-decoration:underline;text-underline-offset:.31em}
+.sight-foot{border-top:1px solid var(--rule);padding-top:14px;flex-wrap:wrap;gap:0 .7em;font-size:13px;line-height:1.55;color:var(--muted)}
+.sight-thread{color:var(--ink);font-size:14px}
+@media(max-width:760px) and (min-height:501px),(max-width:610px){
+  #pearl-guide{width:min(94vw,520px);max-height:96vh;max-height:96dvh}
+  .sight-spread{display:block;position:relative}
+  .sight-art{min-height:0;height:clamp(195px,40svh,88vw)}
+  .sight-page{padding:6px 5vw 11px}
+  .sight-head h2{font-size:17px}
+  .en .sight-head h2{font-size:20px}
+  .sight-keys{margin-top:0;font-size:14px}
+  .sight-keys button{min-height:43px}
+  .sight-notes{padding:16px 0 5px}
+  .sight-note .sight-count{font-size:12.5px}
+  .sight-note h3{font-size:33px;margin:.09em 0 .18em}
+  .en .sight-note h3{font-size:29px;margin:.14em 0 .26em}
+  .sight-note p,.en .sight-note p{font-size:15px;line-height:1.57}
+  .sight-note a{margin-top:.1em;font-size:14px}
+  .sight-foot{padding-top:7px;font-size:12px}
+  .sight-thread{min-height:36px}
+  #closer{left:11px;bottom:11px;font-size:13px;min-height:38px}
+  .en .sight-keys{font-size:13px}
+}
+@media(max-width:470px) and (max-height:700px){
+  .sight-art{height:clamp(170px,32svh,260px)}
+  .sight-notes{padding-top:10px}
+  .sight-note p,.en .sight-note p{font-size:14px}
+}
+.rain-stage.paused + #pearl-guide .sight-leaf{transition:none}
+@media(min-width:611px) and (max-height:500px){
+  .sight-spread{grid-template-columns:minmax(0,1fr) 52%}
+  .sight-art{min-height:0;position:sticky;top:0;height:92vh;height:92dvh}
+  .sight-page{padding:4px 19px 10px}
+  .sight-head h2,.en .sight-head h2{font-size:18px}
+  .sight-keys{margin-top:0;font-size:14px}
+  .sight-keys button{min-height:38px}
+  .sight-notes{padding:11px 0 3px}
+  .sight-note h3,.en .sight-note h3{font-size:26px}
+  .sight-note p,.en .sight-note p{font-size:14px;line-height:1.47}
+  .sight-note a,.sight-thread{font-size:14px;margin-top:0;min-height:38px}
+  .sight-foot{padding-top:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sight-art.sight-ready .sight-leaf{transition:none}
 }
 @media print{
   .rain-stage{display:block;min-height:0}

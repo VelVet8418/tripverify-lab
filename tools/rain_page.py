@@ -15,6 +15,71 @@ def invitation(en, href, assets, ico):
     </a>"""
 
 
+PLACES = (
+    ("tower", "广州塔", "Canton Tower", "广州塔", "Canton Tower", "01", "600 m",
+     "从红白相间的天线往下看。浅色钢网先收成一把细腰，再向江岸铺开。塔顶那圈小点，是沿着斜轨环行的球舱。",
+     "Follow the red and white mast down. A web of steel tightens at the waist, then fans out towards the river. The dots around the rim are glass cabins on a tilted track.",
+     "Canton_Tower_20241027_%28cropped%29.jpg"),
+    ("bridge", "海心桥", "Haixin", "海心桥", "Haixin Bridge", "02", None,
+     "顺着广州塔脚下的白弧往左走。高处是一道斜拱，低处才是行人的桥面。两条曲线之间，吊杆像折扇一样打开。",
+     "Trace the white arc to the left of Canton Tower. The high curve is the inclined arch, the low one the footpath. The cables open like a fan between them.",
+     "Hai_Xin_Bridge_of_Guangzhou_01.jpg"),
+    ("east", "东塔", "CTF", "东塔", "CTF Finance Centre", "03", "530 m",
+     "沿着桥望向珠江新城。广州周大福金融中心披着一排排浅色陶质竖肋，越往上越退进，顶部像两张错开的折纸。",
+     "Look towards Zhujiang New Town. Pale ceramic fins run up the stepped façade of the CTF Finance Centre. The crown looks like two overlapping folds of paper.",
+     "Guangzhou_CTF_Finance_Center_20241027.jpg"),
+    ("west", "西塔", "IFC", "西塔", "Guangzhou IFC", "04", "≈ 440 m",
+     "再往左看，深蓝色的广州国际金融中心比东塔矮。玻璃绕过圆润的转角，往上轻轻收拢，弧面映着一线江光。",
+     "Farther left, the blue glass of Guangzhou International Finance Center wraps around soft corners. The shorter tower tapers upwards, catching a narrow stripe of light.",
+     "Guangzhou_twin_towers_%284to3-1%29.jpg"),
+)
+
+
+def skyline(en, repo, ico, assets):
+    t = lambda zh, us: us if en else zh
+    tabs, notes = [], []
+    for ident, cn, short, name, full, number, height, desc, detail, filename in PLACES:
+        slug = "view-" + ident
+        current = ident == "tower"
+        tabs.append(
+            f'<button type="button" data-sight="{ident}" aria-controls="{slug}" '
+            f'aria-pressed="{str(current).lower()}" aria-label="{t(name, full)}">{t(cn, short)}</button>')
+        measure = f' · {height}' if height else t(' · 步行桥', ' · Footbridge')
+        notes.append(f"""
+        <div id="{slug}" class="sight-note"{'' if current else ' hidden'}>
+          <p class="sight-count">{number} / 04{measure}</p>
+          <h3>{t(name, full)}</h3>
+          <p>{t(desc, detail)}</p>
+          <a href="https://commons.wikimedia.org/wiki/File:{filename}" target="_blank" rel="noopener noreferrer">{t('看实景照片','Open photograph')}{ico('out')}</a>
+        </div>""")
+    return f"""
+<dialog id="pearl-guide" aria-labelledby="river-notes">
+  <div class="sight-spread">
+    <div class="sight-art">
+      <div class="sight-leaf" id="river-study" aria-hidden="true">
+        <img class="sight-base" alt="" draggable="false" width="2544" height="1479">
+        <img class="sight-crowns" alt="" draggable="false" width="3120" height="1740" data-src="{assets}rain/crowns.webp" hidden>
+      </div>
+      <button type="button" id="closer" aria-controls="river-study" aria-pressed="false">
+        <span>{t('看细部','Look closer')}</span><span hidden>{t('看全貌','Full view')}</span>
+      </button>
+    </div>
+    <div class="sight-page">
+      <div class="sight-head"><h2 id="river-notes">{t('沿江认景','Along the Pearl River')}</h2>
+        <button type="button" id="close-guide" aria-label="{t('回到故事','Return to the story')}">{ico('close')}</button>
+      </div>
+      <div class="sight-keys" role="group" aria-label="{t('选择地标','Choose a landmark')}">{''.join(tabs)}</div>
+      <div class="sight-notes" aria-live="polite" aria-atomic="true">{''.join(notes)}
+      </div>
+      <div class="sight-foot">
+        <span>{t('艺术合景 · 左右滑动切换','Composite view · Swipe to explore.')}</span>
+        <a class="sight-thread" href="{repo}/discussions/2" target="_blank" rel="noopener noreferrer">{t('来 GitHub 一起认景','Discuss the drawing')}{ico('out')}</a>
+      </div>
+    </div>
+  </div>
+</dialog>"""
+
+
 def body(en, assets, url, poster, repo, ico):
     t=lambda zh,us:us if en else zh
     button_pair=''.join(
@@ -36,12 +101,13 @@ def body(en, assets, url, poster, repo, ico):
     <div class="rain-film">
       <picture>
         <source media="(max-width:820px)" srcset="{assets}rain/river-small.webp">
-        <img width="2544" height="1479" src="{assets}rain/river.webp" fetchpriority="high" alt="{t('雨中的广州，骑楼下栗子铺亮着灯。红伞前方，渡船驶过珠江，远处是广州塔。','A red umbrella on the wet stone promenade, warm shops under the arcades, a ferry on the Pearl River and Canton Tower beyond.')}" class="rain-landscape">
+        <img width="2544" height="1479" src="{assets}rain/river.webp" fetchpriority="high" alt="{t('雨中的广州，骑楼下栗子铺亮着灯。红伞前方，渡船驶过珠江。远处是东西塔、海心桥和广州塔。','A red umbrella under the arcades. A ferry crosses the Pearl River beneath the painted skyline of Guangzhou IFC, CTF Finance Centre, Haixin Bridge and Canton Tower.')}" class="rain-landscape">
       </picture>
       <img class="pearl-ferry" src="{assets}rain/pearl.svg" width="340" height="158" alt="">
     </div>
     <canvas class="rain-curtain" aria-hidden="true"></canvas>
     <div class="rain-controls" hidden>
+      <button type="button" id="open-guide" aria-haspopup="dialog" aria-controls="pearl-guide" hidden>{ico('eye')}<span>{t('认地标','Landmarks')}</span></button>
       <button type="button" id="drizzle" aria-pressed="false" hidden>{ico('ear')}<span>{t('听雨','Rain sound')}</span></button>
       <button type="button" id="still" aria-pressed="false">{ico('pause')}<span>{t('静画','Pause')}</span></button>
     </div>
@@ -69,6 +135,7 @@ def body(en, assets, url, poster, repo, ico):
     </noscript>
   </div>
 </section>
+{skyline(en,repo,ico,assets)}
 <section class="rain-work" id="workbench" hidden aria-labelledby="rain-question">
   <div class="rain-folio">
     <div class="rain-settings">
@@ -134,6 +201,7 @@ def body(en, assets, url, poster, repo, ico):
       <h2 id="rain-write">{t('要是又下起了雨呢？','What if it starts raining again?')}</h2>
       <p>{t('把沿江步行的十分钟改成十二分钟，你会改走哪条路？在讨论区留下一条新条件，或者带来你所在城市的一刻犹豫。','If the river walk takes twelve minutes instead of ten, which way would you go? Suggest one change or a dilemma from your city.')}</p>
       <div class="rain-links"><a class="thread" href="{repo+THREAD}">{t('到 GitHub 接题','Join the discussion')}{ico('out')}</a>
+      <a href="{repo}/discussions/2">{t('一起认广州地标','Discuss the skyline')}{ico('out')}</a>
       <a href="{poster_url}" download>{t('下载原题海报','Original poster')}{ico('download')}</a></div></div>
     <div class="rain-imprint" lang="zh-CN" aria-hidden="true">广州</div>
   </div>

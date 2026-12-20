@@ -14,9 +14,24 @@ chestnut stop, the queue bounds and the rain are invented. The earliest and
 latest times come from those assumptions alone. Check actual transport,
 weather, access and opening information separately.
 
-The Guangzhou illustration combines arcades, a tower, a river bridge and an
-imaginary landing in a single digitally drawn scene. It is an artistic
-composite with no navigational accuracy. Rain sound and motion are synthesized
+The Guangzhou illustration combines arcades, the Pearl River and an imaginary
+landing. It is an artistic composite with no navigational accuracy. The
+[illustrated comparison and source list](https://github.com/VelVet8418/tripverify-lab/tree/main/media/guangzhou)
+links to eight photographs and three architectural references consulted on
+20 December 2026. The revised view shows the lattice and glass cabins of
+Canton Tower, the folded crown of the CTF Finance Centre, the curved façade
+of Guangzhou IFC and Haixin Bridge's single arch. The height study places
+the three towers on a common baseline. It uses rounded architectural heights
+for comparison only. The artwork compresses the distance between buildings.
+
+The photographs stay on their original sites. Opening a photograph follows
+an external link. The skyline guide uses the project's own drawing and a
+local high-resolution layer for the tower details. The illustrations,
+including those in `media/guangzhou` and `docs/assets/rain`, the images
+embedded in `print-art.js`, the films and the synthesized score are outside
+the software licence.
+
+Rain sound and motion are synthesized
 in the browser. The prompt offers an optional reaction on arrival. The page
 sends no response to the project. The generated puzzle posters contain the
 conditions and a scannable link. The link fragment carries only the waiting

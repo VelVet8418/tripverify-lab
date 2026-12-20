@@ -4,6 +4,10 @@
 
 [![骑楼下的雨，珠江上的渡船，还有十七分钟停止检票](docs/assets/share/guangzhou.jpg)](https://velvet8418.github.io/tripverify-lab/guangzhou/)
 
+[沿江认景](https://velvet8418.github.io/tripverify-lab/guangzhou/#landmarks) · [重绘前后与实景出处](https://github.com/VelVet8418/tripverify-lab/tree/main/media/guangzhou) · [广州人来认景](https://github.com/VelVet8418/tripverify-lab/discussions/2)
+
+从广州塔沿着海心桥往左看，哪一座是东塔？点「看细部」，找找塔顶的小球舱和楼面的折角。可以左右滑动或用方向键切换，按 Esc 回到刚才的故事。
+
 先听四分钟雨，再撑伞沿江走十分钟。如果还要[排两分钟](https://velvet8418.github.io/tripverify-lab/guangzhou/#rain?wait=4&queue=2)，赶得上吗？把上限改成[三分钟](https://velvet8418.github.io/tripverify-lab/guangzhou/#rain?wait=4&queue=3)再看一遍。你可以改写这道题，生成一张带二维码的 [中文](docs/assets/share/guangzhou-poster.png)或[英文](docs/assets/share/guangzhou-en-poster.png)海报。链接和题目海报只包含条件，没有答案和心情。所有广州时刻与路线均为虚构。
 
 ## 三城互动长卷

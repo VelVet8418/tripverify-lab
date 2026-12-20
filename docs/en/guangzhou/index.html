@@ -45,12 +45,13 @@
     <div class="rain-film">
       <picture>
         <source media="(max-width:820px)" srcset="../../assets/rain/river-small.webp">
-        <img width="2544" height="1479" src="../../assets/rain/river.webp" fetchpriority="high" alt="A red umbrella on the wet stone promenade, warm shops under the arcades, a ferry on the Pearl River and Canton Tower beyond." class="rain-landscape">
+        <img width="2544" height="1479" src="../../assets/rain/river.webp" fetchpriority="high" alt="A red umbrella under the arcades. A ferry crosses the Pearl River beneath the painted skyline of Guangzhou IFC, CTF Finance Centre, Haixin Bridge and Canton Tower." class="rain-landscape">
       </picture>
       <img class="pearl-ferry" src="../../assets/rain/pearl.svg" width="340" height="158" alt="">
     </div>
     <canvas class="rain-curtain" aria-hidden="true"></canvas>
     <div class="rain-controls" hidden>
+      <button type="button" id="open-guide" aria-haspopup="dialog" aria-controls="pearl-guide" hidden><svg class="icon eye" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><span>Landmarks</span></button>
       <button type="button" id="drizzle" aria-pressed="false" hidden><svg class="icon ear" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-8v6"/></svg><span>Rain sound</span></button>
       <button type="button" id="still" aria-pressed="false"><svg class="icon pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg><span>Pause</span></button>
     </div>
@@ -78,6 +79,56 @@
     </noscript>
   </div>
 </section>
+
+<dialog id="pearl-guide" aria-labelledby="river-notes">
+  <div class="sight-spread">
+    <div class="sight-art">
+      <div class="sight-leaf" id="river-study" aria-hidden="true">
+        <img class="sight-base" alt="" draggable="false" width="2544" height="1479">
+        <img class="sight-crowns" alt="" draggable="false" width="3120" height="1740" data-src="../../assets/rain/crowns.webp" hidden>
+      </div>
+      <button type="button" id="closer" aria-controls="river-study" aria-pressed="false">
+        <span>Look closer</span><span hidden>Full view</span>
+      </button>
+    </div>
+    <div class="sight-page">
+      <div class="sight-head"><h2 id="river-notes">Along the Pearl River</h2>
+        <button type="button" id="close-guide" aria-label="Return to the story"><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      </div>
+      <div class="sight-keys" role="group" aria-label="Choose a landmark"><button type="button" data-sight="tower" aria-controls="view-tower" aria-pressed="true" aria-label="Canton Tower">Canton Tower</button><button type="button" data-sight="bridge" aria-controls="view-bridge" aria-pressed="false" aria-label="Haixin Bridge">Haixin</button><button type="button" data-sight="east" aria-controls="view-east" aria-pressed="false" aria-label="CTF Finance Centre">CTF</button><button type="button" data-sight="west" aria-controls="view-west" aria-pressed="false" aria-label="Guangzhou IFC">IFC</button></div>
+      <div class="sight-notes" aria-live="polite" aria-atomic="true">
+        <div id="view-tower" class="sight-note">
+          <p class="sight-count">01 / 04 · 600 m</p>
+          <h3>Canton Tower</h3>
+          <p>Follow the red and white mast down. A web of steel tightens at the waist, then fans out towards the river. The dots around the rim are glass cabins on a tilted track.</p>
+          <a href="https://commons.wikimedia.org/wiki/File:Canton_Tower_20241027_%28cropped%29.jpg" target="_blank" rel="noopener noreferrer">Open photograph<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <div id="view-bridge" class="sight-note" hidden>
+          <p class="sight-count">02 / 04 · Footbridge</p>
+          <h3>Haixin Bridge</h3>
+          <p>Trace the white arc to the left of Canton Tower. The high curve is the inclined arch, the low one the footpath. The cables open like a fan between them.</p>
+          <a href="https://commons.wikimedia.org/wiki/File:Hai_Xin_Bridge_of_Guangzhou_01.jpg" target="_blank" rel="noopener noreferrer">Open photograph<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <div id="view-east" class="sight-note" hidden>
+          <p class="sight-count">03 / 04 · 530 m</p>
+          <h3>CTF Finance Centre</h3>
+          <p>Look towards Zhujiang New Town. Pale ceramic fins run up the stepped façade of the CTF Finance Centre. The crown looks like two overlapping folds of paper.</p>
+          <a href="https://commons.wikimedia.org/wiki/File:Guangzhou_CTF_Finance_Center_20241027.jpg" target="_blank" rel="noopener noreferrer">Open photograph<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <div id="view-west" class="sight-note" hidden>
+          <p class="sight-count">04 / 04 · ≈ 440 m</p>
+          <h3>Guangzhou IFC</h3>
+          <p>Farther left, the blue glass of Guangzhou International Finance Center wraps around soft corners. The shorter tower tapers upwards, catching a narrow stripe of light.</p>
+          <a href="https://commons.wikimedia.org/wiki/File:Guangzhou_twin_towers_%284to3-1%29.jpg" target="_blank" rel="noopener noreferrer">Open photograph<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
+      <div class="sight-foot">
+        <span>Composite view · Swipe to explore.</span>
+        <a class="sight-thread" href="https://github.com/VelVet8418/tripverify-lab/discussions/2" target="_blank" rel="noopener noreferrer">Discuss the drawing<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+  </div>
+</dialog>
 <section class="rain-work" id="workbench" hidden aria-labelledby="rain-question">
   <div class="rain-folio">
     <div class="rain-settings">
@@ -162,6 +213,7 @@
       <h2 id="rain-write">What if it starts raining again?</h2>
       <p>If the river walk takes twelve minutes instead of ten, which way would you go? Suggest one change or a dilemma from your city.</p>
       <div class="rain-links"><a class="thread" href="https://github.com/VelVet8418/tripverify-lab/discussions/1">Join the discussion<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a href="https://github.com/VelVet8418/tripverify-lab/discussions/2">Discuss the skyline<svg class="icon out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       <a href="../../assets/share/guangzhou-en-poster.png" download>Original poster<svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M3 16v5h18v-5"/></svg></a></div></div>
     <div class="rain-imprint" lang="zh-CN" aria-hidden="true">广州</div>
   </div>

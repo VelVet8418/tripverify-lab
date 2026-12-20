@@ -51,8 +51,30 @@ class RainTests(unittest.TestCase):
                 self.assertIn(site.GIT+site.rain_page.THREAD,page)
                 self.assertIn('readonly id="rain-url"',page)
 
+    def test_bilingual_landmark_guide_and_external_credits(self):
+        for en in (False, True):
+            page = site.render(en, "guangzhou")
+            self.assertIn('id="open-guide" aria-haspopup="dialog" aria-controls="pearl-guide"', page)
+            self.assertIn('<dialog id="pearl-guide" aria-labelledby="river-notes">', page)
+            self.assertIn('id="close-guide"', page)
+            self.assertIn('id="closer" aria-controls="river-study" aria-pressed="false"', page)
+            self.assertEqual(page.count('data-sight="'), 4)
+            self.assertEqual(page.count('href="https://commons.wikimedia.org/wiki/File:'), 4)
+            self.assertIn('data-src="', page)
+            self.assertIn('rain/crowns.webp" hidden', page)
+            self.assertIn('Look closer' if en else '看细部', page)
+            names = ("Canton Tower", "Haixin Bridge", "CTF Finance Centre", "Guangzhou IFC") if en else (
+                "广州塔", "海心桥", "东塔", "西塔")
+            for key, name in zip(("tower", "bridge", "east", "west"), names):
+                self.assertIn(f'data-sight="{key}" aria-controls="view-{key}"', page)
+                self.assertEqual(page.count(f'id="view-{key}"'), 1)
+                self.assertIn(f'<h3>{name}</h3>', page)
+            for number in (1, 2):
+                self.assertIn(site.GIT + f"/discussions/{number}", page)
+            self.assertNotIn("pearl-guide", site.render(en, "hangzhou"))
+
     def test_illustration_sizes(self):
-        for name, limit in (("river",1300000),("river-small",600000),("invite",210000)):
+        for name, limit in (("river",1300000),("river-small",600000),("invite",210000),("crowns",300000)):
             data=(site.DOCS/f"assets/rain/{name}.webp").read_bytes()
             self.assertEqual(data[8:12],b"WEBP")
             self.assertEqual(int.from_bytes(data[4:8],"little")+8,len(data))

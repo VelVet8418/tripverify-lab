@@ -8,6 +8,8 @@ A single correction or one moment of indecision can start a contribution. GitHub
 
 [Try the ferry puzzle](https://velvet8418.github.io/tripverify-lab/en/guangzhou/) and change the wait or the queue. Copy a link or save a scannable poster. Only the conditions travel with it. [Join the first discussion](https://github.com/VelVet8418/tripverify-lab/discussions/1) with a single change or suggest a scene from another city.
 
+For a visual correction, compare the [two drawings and public references](https://github.com/VelVet8418/tripverify-lab/tree/main/media/guangzhou), then name a landmark and one detail in the [skyline discussion](https://github.com/VelVet8418/tripverify-lab/discussions/2). A link to a public source with its credit and licence is welcome.
+
 The [template](tools/rain_page.py), [clock logic](docs/assets/arrival.js), [reader](docs/assets/rain.js) and [boundary tests](tests/arrival.test.js) are separate. Review the [timing guide](TIMING.md#english-guide) before changing a rule. For a different host or range of settings, update `ORIGIN` and rebuild the QR tables. The optional [QR tool](tools/puzzle_codes.py) uses Node.js and the Python packages `segno`, `numpy` and `opencv-python-headless`. Run `python tools/puzzle_codes.py --write`, regenerate the HTML, then scan both languages. Replace any static posters, illustrations and previews with assets you have permission to distribute.
 
 ## Contribute without writing code

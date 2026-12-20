@@ -464,3 +464,123 @@
   document.addEventListener('visibilitychange',()=>{if (document.hidden) mute();display();});
   window.addEventListener('pagehide',mute);
 })();
+
+/* The guide is an optional look at the painting. It does not touch the route,
+   queue, mobile sharing fragment or mood. Only explicit links leave the site. */
+(() => {
+  const guide = document.getElementById('pearl-guide');
+  if (!guide || typeof guide.showModal !== 'function') return;
+  const open = document.getElementById('open-guide');
+  const close = document.getElementById('close-guide');
+  const windowEl = guide.querySelector('.sight-art');
+  const leaf = windowEl.querySelector('.sight-leaf');
+  const print = leaf.querySelector('.sight-base');
+  const crowns = leaf.querySelector('.sight-crowns');
+  const closer = document.getElementById('closer');
+  const buttons = Array.from(guide.querySelectorAll('[data-sight]'));
+  // Regions are in the print's 1600 x 930 coordinate space.
+  const studies = {
+    tower:  [[1162, 288, 240, 550], [1162, 179, 126, 151]],
+    bridge: [[1015, 460, 511, 268], [1032, 451, 253, 138]],
+    east:   [[850, 301, 192, 408],  [850, 185, 125, 161]],
+    west:   [[721, 297, 194, 322],  [721, 238, 127, 146]]
+  };
+  let selected = 0;
+  let zoomed = false;
+  let contact;
+  function frame() {
+    if (!guide.open) return;
+    const subject = buttons[selected].dataset.sight;
+    if (zoomed && subject !== 'bridge' && !crowns.hasAttribute('src')) {
+      crowns.src = crowns.dataset.src;
+    }
+    const [x, y, w, h] = studies[subject][Number(zoomed)];
+    const width = windowEl.clientWidth, height = windowEl.clientHeight;
+    const ratio = Math.max(width / 1600, height / 930, Math.min(width / w, height / h));
+    const tx = Math.min(0, Math.max(width - 1600 * ratio, width / 2 - ratio * x));
+    const ty = Math.min(0, Math.max(height - 930 * ratio, height / 2 - ratio * y));
+    leaf.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + ratio + ')';
+  }
+  function select(i, focus = false) {
+    selected = (i + buttons.length) % buttons.length;
+    buttons.forEach((b, index) => {
+      const active = index === selected;
+      b.setAttribute('aria-pressed', String(active));
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !active;
+    });
+    if (focus) buttons[selected].focus({preventScroll:true});
+    frame();
+  }
+  crowns.addEventListener('load', () => { crowns.hidden = false; });
+  closer.addEventListener('click', () => {
+    zoomed = !zoomed;
+    closer.setAttribute('aria-pressed', String(zoomed));
+    closer.firstElementChild.hidden = zoomed;
+    closer.lastElementChild.hidden = !zoomed;
+    frame();
+  });
+  buttons.forEach((b, i) => b.addEventListener('click', () => select(i)));
+  open.hidden = false;
+  open.addEventListener('click', () => {
+    if (guide.open) return;
+    if (!print.hasAttribute('src')) {
+      print.src = document.querySelector('.rain-landscape').src;
+    }
+    windowEl.classList.remove('sight-ready');
+    guide.showModal();
+    document.documentElement.classList.add('looking');
+    select(selected, true);
+    guide.scrollTop = 0;
+    requestAnimationFrame(() => requestAnimationFrame(() => windowEl.classList.add('sight-ready')));
+  });
+  close.addEventListener('click', () => guide.close());
+  guide.addEventListener('click', e => {
+    if (e.target !== guide) return;
+    const r = guide.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) guide.close();
+  });
+  guide.addEventListener('close', () => {
+    contact = undefined;
+    document.documentElement.classList.remove('looking');
+    open.focus({preventScroll:true});
+  });
+  guide.addEventListener('keydown', e => {
+    if (e.altKey || e.metaKey || e.ctrlKey) return;
+    const byKey = {ArrowRight:selected+1, ArrowLeft:selected-1, Home:0, End:buttons.length-1};
+    if (!Object.hasOwn(byKey,e.key)) return;
+    e.preventDefault();
+    select(byKey[e.key],true);
+  });
+  windowEl.addEventListener('pointerdown', e => {
+    if (e.isPrimary && e.button === 0 && !e.target.closest('button')) {
+      contact = {x:e.clientX,y:e.clientY,id:e.pointerId};
+      windowEl.setPointerCapture(e.pointerId);
+    }
+  });
+  windowEl.addEventListener('pointercancel', () => {contact=undefined;});
+  function finishSwipe(e, id) {
+    if (!contact || id !== contact.id) return;
+    const dx = e.clientX-contact.x, dy = e.clientY-contact.y;
+    contact = undefined;
+    if (Math.abs(dx)>34 && Math.abs(dx)>1.5*Math.abs(dy)) select(selected + (dx<0?1:-1));
+  }
+  windowEl.addEventListener('pointerup', e => finishSwipe(e,e.pointerId));
+  // Some touch-enabled browsers deliver only mouse events for a mouse drag.
+  windowEl.addEventListener('mousedown', e => {
+    if (!contact && e.button === 0 && !e.target.closest('button')) {
+      contact = {x:e.clientX,y:e.clientY,id:'mouse'};
+    }
+  });
+  windowEl.addEventListener('mouseup', e => finishSwipe(e,'mouse'));
+  windowEl.addEventListener('mouseleave', () => {
+    if (contact?.id === 'mouse') contact = undefined;
+  });
+  if (window.ResizeObserver) new ResizeObserver(frame).observe(windowEl);
+  else window.addEventListener('resize',frame);
+  // An invitation can open the guide directly. Browsing never rewrites a puzzle link.
+  function followInvitation() {
+    if (location.hash === '#landmarks') open.click();
+  }
+  window.addEventListener('hashchange', followInvitation);
+  followInvitation();
+})();

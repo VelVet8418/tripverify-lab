@@ -4,6 +4,10 @@
 
 [![A red umbrella under the arcades, a ferry on the Pearl River and seventeen minutes to go](docs/assets/share/guangzhou-en.jpg)](https://velvet8418.github.io/tripverify-lab/en/guangzhou/)
 
+[Explore the skyline](https://velvet8418.github.io/tripverify-lab/en/guangzhou/#landmarks) · [Before, after and photo references](https://github.com/VelVet8418/tripverify-lab/tree/main/media/guangzhou) · [Discuss the drawing](https://github.com/VelVet8418/tripverify-lab/discussions/2)
+
+Follow the white arch from Canton Tower towards the two glass towers. Which one is taller? Choose **Look closer** to spot the cabins and folded roofline. Swipe or use the arrow keys to change views. Press Esc to return to your place in the story.
+
 Wait four minutes, then walk ten along the river. Can you still board if the queue takes [up to two minutes](https://velvet8418.github.io/tripverify-lab/en/guangzhou/#rain?wait=4&queue=2)? What about [three](https://velvet8418.github.io/tripverify-lab/en/guangzhou/#rain?wait=4&queue=3)? Make your own puzzle and save a scannable poster in [English](docs/assets/share/guangzhou-en-poster.png) or [Chinese](docs/assets/share/guangzhou-poster.png). The puzzle link and poster contain only the settings. Your route and mood stay on the page. The crossing and timetable are fictional.
 
 ## Three illustrated journeys

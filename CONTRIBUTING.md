@@ -8,6 +8,8 @@
 
 [打开短篇](https://velvet8418.github.io/tripverify-lab/guangzhou/)后试着改变等雨时间或排队上限。选「复制题目链接」或「保存题目海报」，请朋友走一次。题目不记录你的答案。可以直接到[第一期共创讨论](https://github.com/VelVet8418/tripverify-lab/discussions/1)补充一条条件，或给另一个城市写一个场景。
 
+想改画面，可以先看[新旧对照和实景来源](https://github.com/VelVet8418/tripverify-lab/tree/main/media/guangzhou)，再到[认景讨论](https://github.com/VelVet8418/tripverify-lab/discussions/2)写一句建议。比如「从江边看，西塔顶部的弧线更明显」。欢迎附公开来源，请保留原作者署名和许可信息。
+
 广州是一个小型出题示例。可修改[题面](tools/rain_page.py)、[时刻判断](docs/assets/arrival.js)、[试算交互](docs/assets/rain.js)及其[边界测试](tests/arrival.test.js)。新增输入范围或更换站点根地址时，请同时重建二维码，按[时刻说明](TIMING.md)复算。预生成的图码直接指向本项目。更换部署地址时，先改 `ORIGIN`。可选的[二维码生成器](tools/puzzle_codes.py)需要 Node.js 和 Python 包 `segno`、`numpy`、`opencv-python-headless`。运行 `python tools/puzzle_codes.py --write`，重新生成网页，核对两种语言的扫码目标。另需按授权替换图稿、静态海报和预览。
 
 ## 不写代码也能参与
