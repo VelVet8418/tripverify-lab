@@ -120,6 +120,62 @@ def solve(day: Iterable[Visit], buffer: int = 0, delay_only: bool = True) -> Sol
     return Solution("feasible", reserve, tuple(schedule))
 
 
+@dataclass(frozen=True, slots=True)
+class Flexibility:
+    """Earliest and latest starts that keep the best possible reserve.
+
+    'limited_by' contains zero-based visit indices for closing-time constraints.
+    None means the original day end. Ties prefer the nearer closing time.
+    Failure outcomes retain the original status with empty tuples.
+    """
+
+    solution: Solution
+    latest: tuple[int, ...] = ()
+    limited_by: tuple[int | None, ...] = ()
+
+    @property
+    def windows(self) -> tuple[tuple[int, int], ...]:
+        """Inclusive start ranges, each considered separately."""
+        return tuple((early[0], late)
+                     for early, late in zip(self.solution.schedule, self.latest, strict=True))
+
+
+def start_windows(day: Iterable[Visit], buffer: int = 0, delay_only: bool = True) -> Flexibility:
+    """Find every visit's full range of optimal start times in O(n) time and space.
+
+    For a fixed reserve, work back from the original end of the day. A visit
+    has to finish by its reserved closing time AND leave enough time to reach
+    the next visit by that visit's latest start. Earlier opening bounds and
+    delay restrictions are already met by the earliest feasible schedule.
+
+    The complete latest schedule is feasible by backwards induction. For any
+    one visit, every whole minute between its two bounds is attainable: use
+    the earliest prefix before that visit and the latest suffix after it.
+    Choosing arbitrary times for multiple visits can still violate a transfer.
+    """
+    visits = tuple(day)
+    result = solve(visits, buffer, delay_only)
+    if result.reserve is None:
+        return Flexibility(result)
+
+    finish = visits[-1].end
+    limit = None
+    latest = []
+    sources = []
+    for index in range(len(visits) - 1, -1, -1):
+        visit = visits[index]
+        closing = visit.closes - result.reserve
+        if closing <= finish:
+            finish, limit = closing, index
+        start = finish - (visit.end - visit.start)
+        latest.append(start)
+        sources.append(limit)
+        if index:
+            assert visit.inbound is not None  # solve rejected any missing leg
+            finish = start - visit.inbound - buffer
+    return Flexibility(result, tuple(reversed(latest)), tuple(reversed(sources)))
+
+
 if __name__ == "__main__":
     example = (
         Visit(60, 80, 30, 110),

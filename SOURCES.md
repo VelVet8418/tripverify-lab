@@ -1,6 +1,28 @@
 # Sources and reuse
 
-## The illustrated journeys in version 2
+## Guangzhou · A break in the rain
+
+Guangzhou is an original fictional exercise. The simulated clock starts at 08:40.
+The gate stops accepting passengers at 08:57. Both walks, the three-minute
+chestnut stop, the queue bounds and the rain are invented. The earliest and
+latest times come from those assumptions alone. Check actual transport,
+weather, access and opening information separately.
+
+The Guangzhou illustration combines arcades, a tower, a river bridge and an
+imaginary landing in a single digitally drawn scene. It is an artistic
+composite with no navigational accuracy. Rain sound and motion are synthesized
+in the browser. The prompt offers an optional reaction on arrival. The page
+sends no response to the project. The generated puzzle posters contain the
+conditions and a scannable link. The link fragment carries only the waiting
+time and queue setting. Any text a visitor chooses to submit on GitHub is public.
+
+The small QR symbols were generated with [Segno](https://segno.readthedocs.io/)
+and verified with an independent optical reader. The site ships precomputed
+symbols without the generator library. The original illustration, poster and
+text have the same rights limitations described below. AI assisted their
+creation, translation, programming and testing.
+
+## The three illustrated journeys in version 2
 
 These are fictional vignettes, separate from the research examples. The
 teahouse appointment, route lengths, soup price, cash reserves, photograph
@@ -9,7 +31,7 @@ trips, walking directions, reported visitor behaviour or live prices. The
 dated public rules below are used conditionally. Waiting for a photograph
 does not establish the time anyone will spend in a real queue.
 
-On each page the visitor can choose two actions, mark a mood before and
+On each of the three original city pages the visitor can choose two actions, mark a mood before and
 after, and write a short private note on a downloadable image. These entries
 exist only in the open page and the image the visitor saves. No form sends
 them to the project. Numeric experiment settings are separate and can go in

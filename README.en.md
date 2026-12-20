@@ -1,5 +1,13 @@
 # Before you go · TripVerify Lab
 
+**Community story 01 · [A break in the rain, Guangzhou](https://velvet8418.github.io/tripverify-lab/en/guangzhou/)** · [中文版](https://velvet8418.github.io/tripverify-lab/guangzhou/) · [Change one detail](https://github.com/VelVet8418/tripverify-lab/discussions/1) · [Timing guide](TIMING.md#english-guide)
+
+[![A red umbrella under the arcades, a ferry on the Pearl River and seventeen minutes to go](docs/assets/share/guangzhou-en.jpg)](https://velvet8418.github.io/tripverify-lab/en/guangzhou/)
+
+Wait four minutes, then walk ten along the river. Can you still board if the queue takes [up to two minutes](https://velvet8418.github.io/tripverify-lab/en/guangzhou/#rain?wait=4&queue=2)? What about [three](https://velvet8418.github.io/tripverify-lab/en/guangzhou/#rain?wait=4&queue=3)? Make your own puzzle and save a scannable poster in [English](docs/assets/share/guangzhou-en-poster.png) or [Chinese](docs/assets/share/guangzhou-poster.png). The puzzle link and poster contain only the settings. Your route and mood stay on the page. The crossing and timetable are fictional.
+
+## Three illustrated journeys
+
 [Explore the three cities](https://velvet8418.github.io/tripverify-lab/en/) · [中文说明](README.md)
 
 [![West Lake at dusk, a ferry in Xiamen and a palace tower above a snowy moat in Beijing](docs/assets/share/cities-en.jpg)](https://velvet8418.github.io/tripverify-lab/en/)
@@ -21,6 +29,8 @@ The stories are fictional and the scenes are composites. The separate experiment
 | [Hangzhou · Five minutes](https://velvet8418.github.io/tripverify-lab/en/hangzhou/) | [Add seven minutes to each transfer.](https://velvet8418.github.io/tripverify-lab/en/hangzhou/#try?buffer=7) How close to opening or closing does the tightest stop get? | [EN](docs/assets/share/hangzhou-en-poster.png) · [中文](docs/assets/share/hangzhou-poster.png) |
 | [Xiamen · Two tickets](https://velvet8418.github.io/tripverify-lab/en/xiamen/) | [Take ¥55 for two admission tickets.](https://velvet8418.github.io/tripverify-lab/en/xiamen/#try?budget=55) What do you still need to check? | [EN](docs/assets/share/xiamen-en-poster.png) · [中文](docs/assets/share/xiamen-poster.png) |
 | [Beijing · At the gate](https://velvet8418.github.io/tripverify-lab/en/beijing/) | [Reach the ticket check at 15:25.](https://velvet8418.github.io/tripverify-lab/en/beijing/#try?clock=925) Can you still spend two hours inside? | [EN](docs/assets/share/beijing-en-poster.png) · [中文](docs/assets/share/beijing-poster.png) |
+
+For a custom day, `start_windows` in [lake_hours.py](tools/lake_hours.py) returns the first and last starts that keep the best reserve and the closing times that constrain them. [arrival.js](docs/assets/arrival.js) works backwards from a strict deadline. See the [examples](TIMING.md#english-guide).
 
 ## How much time is left?
 
@@ -48,12 +58,12 @@ python tools/check_tables.py
 python tools/missing_hours.py data/group-inventory.csv --k 3
 python tools/build_site.py --check
 python -m unittest discover -s tests
-node --test tests/math.test.js tests/journey.test.js
+node --test tests/math.test.js tests/journey.test.js tests/arrival.test.js
 ```
 
 - The [data notes](data/README.md) describe the anonymous groups and inequalities behind the counts and margins. The summaries cannot validate the omitted route records.
 - Use the [scheduling solver](tools/lake_hours.py) with your own day of visits or the [missing-hours counter](tools/missing_hours.py) with grouped site counts.
-- Edit the [page generator](tools/build_site.py), then run `python tools/build_site.py` to rebuild the eight HTML pages. Styles and interactions live in [docs/assets](docs/assets/). A separate deployment needs its own site addresses, repository links, QR codes and appropriate material permissions.
+- Edit the [page generator](tools/build_site.py), then run `python tools/build_site.py` to rebuild the ten HTML pages. Styles and interactions live in [docs/assets](docs/assets/). A separate deployment needs its own site addresses, repository links, QR codes and appropriate material permissions.
 
 ## Credits and scope
 

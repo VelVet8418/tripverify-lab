@@ -1,5 +1,13 @@
 # 行路有时 · TripVerify Lab
 
+**共创短篇 01 · [广州，雨落骑楼](https://velvet8418.github.io/tripverify-lab/guangzhou/)**　[English](https://velvet8418.github.io/tripverify-lab/en/guangzhou/) · [改一个条件](https://github.com/VelVet8418/tripverify-lab/discussions/1) · [算法与复算](TIMING.md)
+
+[![骑楼下的雨，珠江上的渡船，还有十七分钟停止检票](docs/assets/share/guangzhou.jpg)](https://velvet8418.github.io/tripverify-lab/guangzhou/)
+
+先听四分钟雨，再撑伞沿江走十分钟。如果还要[排两分钟](https://velvet8418.github.io/tripverify-lab/guangzhou/#rain?wait=4&queue=2)，赶得上吗？把上限改成[三分钟](https://velvet8418.github.io/tripverify-lab/guangzhou/#rain?wait=4&queue=3)再看一遍。你可以改写这道题，生成一张带二维码的 [中文](docs/assets/share/guangzhou-poster.png)或[英文](docs/assets/share/guangzhou-en-poster.png)海报。链接和题目海报只包含条件，没有答案和心情。所有广州时刻与路线均为虚构。
+
+## 三城互动长卷
+
 [打开三城画卷](https://velvet8418.github.io/tripverify-lab/) · [Explore in English](https://velvet8418.github.io/tripverify-lab/en/) · [English documentation](README.en.md)
 
 [![杭州西湖、厦门鹭江与北京故宫角楼的三幅插画](docs/assets/share/cities.jpg)](https://velvet8418.github.io/tripverify-lab/)
@@ -39,7 +47,7 @@
 
 ## 离线使用与复算
 
-下载仓库，解压后打开 [docs/index.html](docs/index.html)。网站使用本地字体、插画和原生 JavaScript，无需构建、账号或模型接口。试算在浏览器中完成，链接只在井号后记录选定的数字，海报二维码始终打开原题。
+下载仓库，解压后打开 [docs/index.html](docs/index.html)。网站使用本地字体、插画和原生 JavaScript，无需构建、账号或模型接口。试算在浏览器中完成，链接只在井号后记录选定的数字，三城海报二维码打开原题。广州网页新生成的海报二维码带上出题时的两个条件。
 
 在仓库根目录用 Python 3.10 以上版本执行下列命令。最后一项使用 Node.js 18 以上版本。均无需安装第三方包。
 
@@ -48,12 +56,12 @@ python tools/check_tables.py
 python tools/missing_hours.py data/group-inventory.csv --k 3
 python tools/build_site.py --check
 python -m unittest discover -s tests
-node --test tests/math.test.js tests/journey.test.js
+node --test tests/math.test.js tests/journey.test.js tests/arrival.test.js
 ```
 
 - [汇总数据说明](data/README.md)列出分组、时间约束和可以重算的范围。表格不含原始行程，无法据此重建逐站记录。
-- [调时求解器](tools/lake_hours.py)可传入自定义的一日行程。[遮蔽计数](tools/missing_hours.py)按共享地点分组，计算可能的胜负关系。
-- 修改页面时编辑 [生成器](tools/build_site.py)，再执行 `python tools/build_site.py`。样式和交互在 [docs/assets](docs/assets/) 下。若另行部署，请先更换站点地址、仓库链接与二维码，并核对所用素材的授权。
+- [调时求解器](tools/lake_hours.py)可传入自定义的一日行程。用 `start_windows` 查看每站在最佳余量下的可行开始范围和限制它的关门时刻。[验票工具](docs/assets/arrival.js)另可倒推最迟动身时刻。[遮蔽计数](tools/missing_hours.py)按共享地点分组，计算可能的胜负关系。
+- 修改页面时编辑[生成器](tools/build_site.py)或[广州模板](tools/rain_page.py)，再执行 `python tools/build_site.py`。样式和交互在 [docs/assets](docs/assets/) 下。若另行部署，请先更换站点地址、仓库链接与二维码，并核对所用素材的授权。
 
 ## 来源与权利
 

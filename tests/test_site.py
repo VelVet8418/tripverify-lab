@@ -31,7 +31,7 @@ class Scan(HTMLParser):
 class SiteTests(unittest.TestCase):
     def setUp(self):
         self.pages = {}
-        for city in ('', *site.CITIES):
+        for city in ('', *site.DESTINATIONS):
             for en in (False, True):
                 path = site.DOCS / site.route(en, city) / 'index.html'
                 self.pages[en, city] = path, Scan(path.read_text(encoding='utf8'))
@@ -54,9 +54,13 @@ class SiteTests(unittest.TestCase):
                 ids = [a['id'] for _, a in scan.nodes if 'id' in a]
                 self.assertEqual(len(ids), len(set(ids)))
                 for tag, attrs in scan.nodes:
-                    for key in ('for', 'aria-labelledby', 'data-show'):
+                    for key in ('for', 'aria-labelledby', 'aria-describedby', 'data-show'):
                         if key in attrs:
-                            self.assertIn(attrs[key], ids)
+                            # Accessible names and descriptions can combine several nodes.
+                            targets = attrs[key].split() if key.startswith('aria-') else [attrs[key]]
+                            self.assertTrue(targets)
+                            for target in targets:
+                                self.assertIn(target, ids)
                     anchor = attrs.get('href', '')
                     if anchor.startswith('#'):
                         self.assertIn(anchor[1:], ids)
@@ -77,15 +81,15 @@ class SiteTests(unittest.TestCase):
                     elif dst.path:
                         target = (path.parent / dst.path).resolve()
                         self.assertTrue(target.is_relative_to(site.DOCS) and target.is_file(), ref)
-        css = site.DOCS / 'assets/site.css'
-        for file in re.findall(r'url\("([^"]+)"\)', css.read_text(encoding='utf8')):
-            self.assertTrue((css.parent / file).is_file(), file)
+        for css in (site.DOCS / 'assets').glob('*.css'):
+            for file in re.findall(r'url\("([^"]+)"\)', css.read_text(encoding='utf8')):
+                self.assertTrue((css.parent / file).is_file(), file)
         for doc in [*ROOT.glob('*.md'), ROOT / 'data/README.md']:
             for link in re.findall(r'\]\(([^)]+)\)', doc.read_text(encoding='utf8')):
                 u = urlsplit(link)
                 if not u.scheme:
                     self.assertTrue((doc.parent / u.path).exists(), (doc, link))
-        for icon in (site.DOCS / 'assets').glob('*.svg'):
+        for icon in (site.DOCS / 'assets').rglob('*.svg'):
             ElementTree.parse(icon)
 
     def test_cards_and_posters(self):
@@ -103,7 +107,7 @@ class SiteTests(unittest.TestCase):
             poster = site.DOCS / 'assets/share' / (slug + '-poster.png')
             expected.add(poster.name)
             links = [a['href'] for a in scan.get('a') if 'download' in a]
-            self.assertEqual(len(links), 2)
+            self.assertEqual(len(links), 1 if city == site.rain_page.CITY else 2)
             for link in links:
                 self.assertEqual((path.parent / link).resolve(), poster)
             with poster.open('rb') as fh:

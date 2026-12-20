@@ -4,6 +4,12 @@
 
 你可以从一条可以核实的事实开始，或从旅途中犹豫的一分钟开始。公开投稿前，请删掉姓名、联系方式、订单、票证、精确住址、定位记录和未公开研究材料。图片也请先检查隐私和使用许可。
 
+## 从广州的一分钟开始
+
+[打开短篇](https://velvet8418.github.io/tripverify-lab/guangzhou/)后试着改变等雨时间或排队上限。选「复制题目链接」或「保存题目海报」，请朋友走一次。题目不记录你的答案。可以直接到[第一期共创讨论](https://github.com/VelVet8418/tripverify-lab/discussions/1)补充一条条件，或给另一个城市写一个场景。
+
+广州是一个小型出题示例。可修改[题面](tools/rain_page.py)、[时刻判断](docs/assets/arrival.js)、[试算交互](docs/assets/rain.js)及其[边界测试](tests/arrival.test.js)。新增输入范围或更换站点根地址时，请同时重建二维码，按[时刻说明](TIMING.md)复算。预生成的图码直接指向本项目。更换部署地址时，先改 `ORIGIN`。可选的[二维码生成器](tools/puzzle_codes.py)需要 Node.js 和 Python 包 `segno`、`numpy`、`opencv-python-headless`。运行 `python tools/puzzle_codes.py --write`，重新生成网页，核对两种语言的扫码目标。另需按授权替换图稿、静态海报和预览。
+
 ## 不写代码也能参与
 
 | 想做什么 | 从哪里开始 | 有用的补充 |
@@ -35,7 +41,7 @@
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-在浏览器打开 `http://127.0.0.1:8000/`。这个命令仅服务本机。修改 [页面生成器](tools/build_site.py) 后执行 `python tools/build_site.py`，把生成的八个 HTML 文件里有变化的部分一并提交。手改生成页会被覆盖。
+在浏览器打开 `http://127.0.0.1:8000/`。这个命令仅服务本机。修改 [页面生成器](tools/build_site.py) 后执行 `python tools/build_site.py`，把生成的十个 HTML 文件里有变化的部分一并提交。手改生成页会被覆盖。
 
 | 任务 | 修改位置 | 一个可独立完成的检查 |
 | --- | --- | --- |
@@ -57,5 +63,5 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 python tools/check_tables.py
 python tools/build_site.py --check
 python -m unittest discover -s tests
-node --test tests/math.test.js tests/journey.test.js
+node --test tests/math.test.js tests/journey.test.js tests/arrival.test.js
 ```

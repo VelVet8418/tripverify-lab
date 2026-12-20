@@ -1,17 +1,26 @@
-"""Render the three illustrated stories and their index using only Python 3.10+."""
+"""Render the three scrolls, the community vignette and their bilingual index."""
 from pathlib import Path
 from html import escape
 import argparse
 import math
 import os
 
+if __package__:
+    from . import rain_page
+else:
+    import rain_page
+
 DOCS = Path(__file__).resolve().parents[1] / 'docs'
 ORIGIN = 'https://velvet8418.github.io/tripverify-lab/'
 GIT = 'https://github.com/VelVet8418/tripverify-lab'
 CITIES = ('hangzhou', 'xiamen', 'beijing')
+DESTINATIONS = (*CITIES, rain_page.CITY)
 NAMES = dict(zip(CITIES, ('杭州', '厦门', '北京')))
 TITLES = dict(zip(CITIES, ('借五分钟', '两张门票', '午门之前')))
 ENGLISH = dict(zip(CITIES, ('Five <em>minutes</em>', 'Two <em>tickets</em>', 'At the <em>gate</em>')))
+NAMES[rain_page.CITY] = '广州'
+TITLES[rain_page.CITY] = '雨落骑楼'
+ENGLISH[rain_page.CITY] = 'A break in <em>the rain</em>'
 EXTRAS = dict(zip(CITIES, ('boat', 'ferry', 'pair')))
 GARDEN = 'https://dpc.xm.gov.cn/xxgk/xxgkml/jggl/202308/t20230803_2778287.htm'
 HILL = 'https://dpc.xm.gov.cn/xxgk/xxgkml/jggl/202610/t20261022_3022522.htm'
@@ -21,6 +30,8 @@ CALENDAR = 'https://www.gov.cn/zhengce/content/202511/content_7047090.htm'
 SANDBOX = 'https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel-Sandbox/tree/885c7dad143bf040238ddca263f4788d582ee0f4'
 ARCHIVE = 'https://github.com/hangchill/Agentic-Travel-Planner-Ablation-of-Verifications-/tree/4c369c77cfeaa467d69fe8bd8ed12276bd667dbf'
 DESCRIPTIONS = {
+    'guangzhou': ('在广州的骑楼下听雨，过江的船还赶得上吗？改一改排队时间，出一道题给朋友。',
+                  'How long can you shelter from the rain and still catch the ferry? Change the queue and send a friend your puzzle.'),
     'hangzhou': ('每段多留五分钟，两天还排得下吗？',
                  'Can you fit five extra minutes between every stop on a two-day trip?'),
     'xiamen': ('从植物园逛到胡里山，50 元够买两张票吗？',
@@ -119,12 +130,18 @@ def frame(en,city):
     language=t("zh-CN","en")
     swap=local(en,city,not en,city)
     preview=ORIGIN+'assets/share/'+pageslug(en,city)+'.jpg'
-    logo=f'<a class="brand" aria-label="{t("三城首页","All cities")}" href="{local(en,city,en,"")}"><img width="42" height="42" src="{docs}mark.svg" alt="">TripVerify<span>Lab</span></a>'
+    logo=f'<a class="brand" aria-label="{t("画卷首页","All cities")}" href="{local(en,city,en,"")}"><img width="42" height="42" src="{docs}mark.svg" alt="">TripVerify<span>Lab</span></a>'
     nav=''
-    for k in CITIES:
+    for k in DESTINATIONS:
         current=' aria-current="page"' if k==city else ''
-        nav+=f'<a{current} href="{local(en,city,en,k)}">{t(NAMES[k],k.capitalize())}</a>'
-    preload='<link rel="preload" as="font" type="font/woff2" crossorigin href="'+docs+'fonts/'+('serif' if en else 'brush')+'.woff2">'
+        marker=' class="rain-tab"' if k==rain_page.CITY else ''
+        nav+=f'<a{marker}{current} href="{local(en,city,en,k)}">{t(NAMES[k],k.capitalize())}</a>'
+    rain=city==rain_page.CITY
+    style=f'<link rel="stylesheet" href="{docs}rain.css">' if rain else ''
+    scripts=('arrival','rain-paper','rain') if rain else ('math','site','journey-model','painting','studio','journey')
+    imports='\n  '.join(f'<script src="{docs}{script}.js" defer></script>' for script in scripts)
+    if style:imports=style+'\n  '+imports
+    skip='rain-start' if rain else 'story' if city else 'choose'
     return f"""<!doctype html>
 <html lang="{language}" class="{t('zh','en')} {city or 'cover'}">
 <head>
@@ -151,19 +168,13 @@ def frame(en,city):
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{preview}">
   <link rel="icon" type="image/svg+xml" href="{docs}mark.svg">
-  {preload}
   <link rel="stylesheet" href="{docs}site.css">
   <link rel="stylesheet" href="{docs}journey.css">
   <noscript><style>.scene-controls,.range,.ends,.console .options,.mask-control,.share-row button{{display:none}}.field{{margin-bottom:1em}}</style></noscript>
-  <script src="{docs}math.js" defer></script>
-  <script src="{docs}site.js" defer></script>
-  <script src="{docs}journey-model.js" defer></script>
-  <script src="{docs}painting.js" defer></script>
-  <script src="{docs}studio.js" defer></script>
-  <script src="{docs}journey.js" defer></script>
+  {imports}
 </head>
 <body data-city="{city}" data-assets="{docs}">
-<a class="skip" href="#{('story' if city else 'choose')}">{t('跳至正文','Skip to content')}</a>
+<a class="skip" href="#{skip}">{t('跳至正文','Skip to content')}</a>
 <header class="mast">
   {logo}
   <nav class="places" aria-label="{t('城市','Cities')}">{nav}</nav>
@@ -200,20 +211,22 @@ def cover_scene(en):
   </div>
 </section>"""
 
-def community(en):
+def community(en,city=''):
     t=lambda zh,us:us if en else zh
     docs=GIT+'/blob/main/CONTRIBUTING'+('.en' if en else '')+'.md'
     paths=[('01',t('纠正一条信息','Correct a detail'), t('附上官方链接和生效日，帮大家分清限价与售价、闭馆与停止入馆。','Bring a public source and an effective date. Help separate price caps from prices, or last entry from closing.'),GIT+'/issues/new?template=correction.yml'),
            ('02',t('写下一座城','Suggest a city'), t('说说你在路上犹豫的那一分钟。再给一个选择，看看故事会走向哪里。','Tell us about a moment when you hesitated on a trip. What would the other choice have changed?'),GIT+'/discussions/categories/ideas'),
            ('03',t('改画卷，改代码','Work on the scroll'),t('从一句译文、一次键盘操作或一个边界测试开始。贡献指南里有本地预览步骤。','Start with a translation, a keyboard interaction or a test. The guide shows how to preview your changes.'),docs)]
     steps=''.join(f'<a href="{url}"><i>{num}</i><h3>{name}{ico("out")}</h3><p>{note}</p></a>' for num,name,note,url in paths)
+    assets='../'*route(en,city).count('/')+'assets/'
+    invitation='' if city==rain_page.CITY else rain_page.invitation(en,local(en,city,en,rain_page.CITY),assets,ico)+'\n    '
     return f"""
 <section id="community" class="commons" aria-labelledby="contribute-heading">
   <div class="page-width">
     <div class="commons-title"><div class="byline"><i></i>{t('开源共建','OPEN COMMUNITY')}</div>
     <h2 id="contribute-heading">{t('下一卷，一起写','The next city is yours')}</h2>
     <p>{t('你在路上遇到的一个小难题，也许就是下一卷的开头。','A small dilemma on your last trip could open our next story.')}</p></div>
-    <div class="ways">{steps}</div>
+    {invitation}<div class="ways">{steps}</div>
     <div class="terms"><p>{t('GitHub 上的讨论和提交会公开，请隐去个人行程与票证信息。原创软件代码采用 MIT 许可，插画与资料的使用范围见来源说明。','GitHub submissions are public. Leave out personal itineraries and ticket details. Original code uses MIT. See the source notes for art and data rights.')}</p>{link(GIT,t('打开项目','View on GitHub'))}</div>
   </div>
 </section>"""
@@ -568,8 +581,11 @@ def dialogs(en,city):
 def render(en,city):
     t=lambda zh,us:us if en else zh
     html=frame(en,city)
-    if city:
-        html+=hero(en,city)+experiment(en,city)+study(en,city)+notes(en,city)+community(en)+exit_panel(en,city)
+    if city==rain_page.CITY:
+        assets='../'*route(en,city).count('/')+'assets/'
+        html+=rain_page.body(en,assets,absolute(en,city),pageslug(en,city),GIT,ico)+community(en,city)
+    elif city:
+        html+=hero(en,city)+experiment(en,city)+study(en,city)+notes(en,city)+community(en,city)+exit_panel(en,city)
     else:
         html+=contents(en)+community(en)
     legal=t("行程含 AI 生成内容。分析、文字和插画有 AI 辅助。画面为艺术合景。","AI-generated plans and AI-assisted analysis, writing and illustration. Scenes are artistic composites.")
@@ -580,14 +596,14 @@ def render(en,city):
   <p>{legal}</p>
   <div>{link(GIT+'/blob/main/SOURCES.md',t("来源与许可","Sources and reuse"))} {link(GIT,"GitHub")}</div>
 </footer>"""
-    html+=dialogs(en,city) if city else ''
+    html+=dialogs(en,city) if city in CITIES else ''
     return html+'\n</body>\n</html>\n'
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true',help='fail if a generated page is out of date')
     args=parser.parse_args()
-    for city in ('',*CITIES):
+    for city in ('',*DESTINATIONS):
         for en in (False,True):
             target=DOCS/route(en,city)/'index.html'
             page=render(en,city).encode('utf-8')
@@ -597,7 +613,7 @@ def main():
             else:
                 target.parent.mkdir(parents=True,exist_ok=True)
                 target.write_bytes(page)
-    print('Checked 8 pages.' if args.check else 'Rendered 8 pages.')
+    print(('Checked' if args.check else 'Rendered'),2*(1+len(DESTINATIONS)),'pages.')
 
 if __name__=='__main__':
     main()

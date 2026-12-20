@@ -27,7 +27,7 @@ class ReaderTests(unittest.TestCase):
             self.assertLess(len(image), 500_000)
 
     def test_does_not_persist_or_submit_journals(self):
-        for code in ("journey-model", "journey", "painting", "studio"):
+        for code in ("journey-model", "journey", "painting", "studio", "arrival", "rain", "rain-paper"):
             source = (site.DOCS / f"assets/{code}.js").read_text(encoding="utf-8")
             self.assertNotRegex(source, r"\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|indexedDB|cookie|pushState|replaceState|innerHTML|outerHTML)\b")
         for city in site.CITIES:
@@ -42,7 +42,7 @@ class ReaderTests(unittest.TestCase):
 
     def test_contribution_routes(self):
         for en in (False, True):
-            for city in ("", *site.CITIES):
+            for city in ("", *site.DESTINATIONS):
                 html = site.render(en, city)
                 self.assertIn('id="community"', html)
                 self.assertIn(site.GIT+"/discussions/categories/ideas", html)

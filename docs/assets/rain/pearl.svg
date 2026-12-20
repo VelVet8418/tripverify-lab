@@ -1,0 +1,31 @@
+<svg viewBox="0 0 340 158" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="pane" width="10" height="12" patternUnits="userSpaceOnUse">
+    <rect x="1.4" width="6.8" height="12" fill="#284a4d"/><path d="M2 12 7 1H2" fill="#598778"/><path d="M7 1v10" stroke="#ffc063" stroke-width="2"/>
+  </pattern>
+  <pattern id="streaks" width="25" height="7" patternUnits="userSpaceOnUse">
+    <path fill="#fff" d="M0 0h26v3H0zm0 5h9v1H0zm16 0h9v1h-9z"/>
+  </pattern>
+  <mask id="ripples"><path fill="url(#streaks)" d="M0 100h340v60H0z"/></mask>
+  <g id="launch" stroke="#223b41" stroke-width="1.2" stroke-linejoin="round">
+    <path fill="#173e46" d="M33 78h256l-16 19c-10 8-86 11-114 10L64 101c-14-2-23-9-31-23Z"/>
+    <path fill="#bd4024" d="m55 96 218-1-6 7-107 5-96-6Z"/>
+    <path fill="#f2bd75" d="M29 75h262v7H34z"/>
+    <path fill="#f7ddb0" d="M56 76 63 53h192l12 23Z"/>
+    <path fill="#ebd49e" d="M78 53V32h148l11 21Z"/>
+    <path fill="#235f5c" d="M72 30h156l2 4H71zM56 50h202v5H55z"/>
+    <path fill="url(#pane)" stroke="none" d="M84 37h137v11H84zm-14 23h180v11H70z"/>
+    <path fill="none" stroke="#233d43" stroke-width="2.6" d="M121 31V8m-6 8h12m-18 15 12-15 10 15m43-1V17h12v13"/>
+    <path fill="#db4629" d="M122 9q8-3 23 1v8l-23-2Z"/>
+    <path fill="#23474b" d="M137 56h12v20h-12zm74 0h11v20h-11Z"/>
+    <path fill="none" stroke="#b83d22" stroke-width="3.4" d="M83 50a4 4 0 1 0 8 0 4 4 0 0 0-8 0M230 60a5 5 0 1 0 10 0 5 5 0 0 0-10 0"/>
+    <path stroke="#f6b162" d="M48 86h216"/>
+    <g fill="#263535"><circle cx="68" cy="85" r="5"/><circle cx="213" cy="85" r="5"/><circle cx="258" cy="85" r="5"/></g>
+    <path fill="none" d="M40 78V65h18m204 1h17v11"/>
+  </g>
+</defs>
+<g mask="url(#ripples)" opacity=".54"><use href="#launch" transform="translate(2 166) scale(1 -.57)"/></g>
+<use href="#launch"/>
+<path d="M12 101q7-4 31-2l11 3q22-3 28 2l75 2-65 2 70 2 86-3 61 2-49-5 49-3 26-4-63 4-112 4-77-3-44-6-11 1Z" fill="#ffeaba" opacity=".87"/>
+<path stroke="#eae9c7" stroke-width="1.5" d="M5 109h56m19 8h67m75-5h48m14-8h34m-256 24h78m73 8h33" opacity=".76"/>
+</svg>
