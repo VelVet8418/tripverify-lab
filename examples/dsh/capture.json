@@ -1,0 +1,803 @@
+{
+  "runtime": "0.3.0-rc.4",
+  "source": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
+  "node": "v24.22.3",
+  "python": "3.12.4",
+  "tripverify": "0.3.0",
+  "citeRef": "41901a0614ffc6d47b5c9cf0420be3de99465ad9",
+  "os": "win32",
+  "mode": "real DSH CLI + local scripted messages; no model",
+  "results": [
+    {
+      "id": "A",
+      "fixture": {
+        "file": "A.json",
+        "plan": {
+          "days": 1,
+          "budget": {
+            "amount": "80",
+            "currency": "CNY"
+          },
+          "activities": [
+            {
+              "poi_name": "海湾展馆",
+              "day": 1,
+              "start": "09:00",
+              "end": "11:00",
+              "cost": {
+                "amount": "80",
+                "currency": "CNY"
+              }
+            },
+            {
+              "poi_name": "印刷工坊",
+              "day": 1,
+              "start": "13:00",
+              "end": "15:00"
+            }
+          ]
+        }
+      },
+      "directExit": 0,
+      "states": {
+        "budget_conformance": "NOT_APPLICABLE",
+        "budget_total": "UNDECIDABLE",
+        "logical_consistency": "SATISFIED",
+        "opening_hours": "UNDECIDABLE",
+        "temporal_consistency": "SATISFIED",
+        "transit_feasibility": "UNDECIDABLE"
+      },
+      "reportExit": 0,
+      "evidence": {
+        "semantics": "semantics-v1.1",
+        "ruleset": "53c2e77c94f1372245544f5a2b5998d596b74ae9a2f2b0046af9b113100a3739",
+        "adapter": "canonical",
+        "lostFields": [],
+        "rules": {
+          "budget_conformance": {
+            "elements": [],
+            "source": {},
+            "elementStates": null
+          },
+          "budget_total": {
+            "elements": [
+              1
+            ],
+            "source": {
+              "海湾展馆": "80",
+              "印刷工坊": "<missing>",
+              "<limit>": "80 CNY",
+              "<known_subtotal>": "80 CNY"
+            },
+            "elementStates": null
+          },
+          "logical_consistency": {
+            "elements": [
+              0,
+              1
+            ],
+            "source": {
+              "activity[0]": "day 1 09:00-11:00 海湾展馆",
+              "activity[1]": "day 1 13:00-15:00 印刷工坊"
+            },
+            "elementStates": {
+              "0": "SATISFIED",
+              "1": "SATISFIED"
+            }
+          },
+          "opening_hours": {
+            "elements": [
+              0,
+              1
+            ],
+            "source": {},
+            "elementStates": {
+              "0": "UNDECIDABLE",
+              "1": "UNDECIDABLE"
+            }
+          },
+          "temporal_consistency": {
+            "elements": [
+              0,
+              1
+            ],
+            "source": {
+              "activities[0]:海湾展馆": "day 1 09:00-11:00 = minutes [540, 660) of trip",
+              "activities[1]:印刷工坊": "day 1 13:00-15:00 = minutes [780, 900) of trip"
+            },
+            "elementStates": {
+              "0": "SATISFIED",
+              "1": "SATISFIED"
+            }
+          },
+          "transit_feasibility": {
+            "elements": [
+              0,
+              1
+            ],
+            "source": {},
+            "elementStates": {
+              "0": "UNDECIDABLE",
+              "1": "UNDECIDABLE"
+            }
+          }
+        },
+        "aggregation": {
+          "strict": 0.4,
+          "lenient": 1,
+          "scoped": 1,
+          "decidability_rate": 0.4,
+          "error_rate": 0,
+          "run_valid": true
+        },
+        "elementAggregation": {
+          "unit": "one (constraint, activity) judgement",
+          "satisfied": 4,
+          "violated": 0,
+          "undecidable": 4,
+          "strict": 0.5,
+          "lenient": 1,
+          "scoped": 1,
+          "counted": [
+            "logical_consistency",
+            "opening_hours",
+            "temporal_consistency",
+            "transit_feasibility"
+          ],
+          "not_counted": [
+            "budget_total (UNDECIDABLE)"
+          ]
+        }
+      },
+      "dshExit": 0,
+      "pwshWarnings": 2,
+      "requests": 3,
+      "skillBodyInRequest": true,
+      "tool": "pwsh",
+      "callCount": 1,
+      "returnCount": 1,
+      "commandMatched": true,
+      "paired": true,
+      "toolStatus": "completed",
+      "truncated": false,
+      "observedMarker": null,
+      "contentMatchesBaseline": true,
+      "roundTripEvidence": true,
+      "evidenceRequests": [
+        3
+      ],
+      "finalCount": 1,
+      "finalReason": "completed",
+      "finalMarker": true,
+      "unparsedLines": 0,
+      "transportVerified": true
+    },
+    {
+      "id": "B",
+      "fixture": {
+        "file": "B.json",
+        "plan": {
+          "days": 1,
+          "budget": {
+            "amount": "79",
+            "currency": "CNY"
+          },
+          "activities": [
+            {
+              "poi_name": "海湾展馆",
+              "day": 1,
+              "start": "09:00",
+              "end": "11:00",
+              "cost": {
+                "amount": "80",
+                "currency": "CNY"
+              }
+            },
+            {
+              "poi_name": "印刷工坊",
+              "day": 1,
+              "start": "13:00",
+              "end": "15:00"
+            }
+          ]
+        }
+      },
+      "directExit": 1,
+      "states": {
+        "budget_conformance": "NOT_APPLICABLE",
+        "budget_total": "VIOLATED",
+        "logical_consistency": "SATISFIED",
+        "opening_hours": "UNDECIDABLE",
+        "temporal_consistency": "SATISFIED",
+        "transit_feasibility": "UNDECIDABLE"
+      },
+      "reportExit": 1,
+      "evidence": {
+        "semantics": "semantics-v1.1",
+        "ruleset": "7988655af26f1c953adb8c04256acdc19ecb7240fd28dfa4b588c509d9488a42",
+        "adapter": "canonical",
+        "lostFields": [],
+        "rules": {
+          "budget_conformance": {
+            "elements": [],
+            "source": {},
+            "elementStates": null
+          },
+          "budget_total": {
+            "elements": [
+              0
+            ],
+            "source": {
+              "海湾展馆": "80",
+              "印刷工坊": "<missing>",
+              "<limit>": "79 CNY",
+              "<known_subtotal>": "80 CNY"
+            },
+            "elementStates": null
+          },
+          "logical_consistency": {
+            "elements": [
+              0,
+              1
+            ],
+            "source": {
+              "activity[0]": "day 1 09:00-11:00 海湾展馆",
+              "activity[1]": "day 1 13:00-15:00 印刷工坊"
+            },
+            "elementStates": {
+              "0": "SATISFIED",
+              "1": "SATISFIED"
+            }
+          },
+          "opening_hours": {
+            "elements": [
+              0,
+              1
+            ],
+            "source": {},
+            "elementStates": {
+              "0": "UNDECIDABLE",
+              "1": "UNDECIDABLE"
+            }
+          },
+          "temporal_consistency": {
+            "elements": [
+              0,
+              1
+            ],
+            "source": {
+              "activities[0]:海湾展馆": "day 1 09:00-11:00 = minutes [540, 660) of trip",
+              "activities[1]:印刷工坊": "day 1 13:00-15:00 = minutes [780, 900) of trip"
+            },
+            "elementStates": {
+              "0": "SATISFIED",
+              "1": "SATISFIED"
+            }
+          },
+          "transit_feasibility": {
+            "elements": [
+              0,
+              1
+            ],
+            "source": {},
+            "elementStates": {
+              "0": "UNDECIDABLE",
+              "1": "UNDECIDABLE"
+            }
+          }
+        },
+        "aggregation": {
+          "strict": 0.4,
+          "lenient": 0.8,
+          "scoped": 0.6666666666666666,
+          "decidability_rate": 0.6,
+          "error_rate": 0,
+          "run_valid": true
+        },
+        "elementAggregation": {
+          "unit": "one (constraint, activity) judgement",
+          "satisfied": 4,
+          "violated": 0,
+          "undecidable": 4,
+          "strict": 0.5,
+          "lenient": 1,
+          "scoped": 1,
+          "counted": [
+            "logical_consistency",
+            "opening_hours",
+            "temporal_consistency",
+            "transit_feasibility"
+          ],
+          "not_counted": [
+            "budget_total (VIOLATED)"
+          ]
+        }
+      },
+      "dshExit": 0,
+      "pwshWarnings": 2,
+      "requests": 3,
+      "skillBodyInRequest": true,
+      "tool": "pwsh",
+      "callCount": 1,
+      "returnCount": 1,
+      "commandMatched": true,
+      "paired": true,
+      "toolStatus": "completed",
+      "truncated": false,
+      "observedMarker": 1,
+      "contentMatchesBaseline": true,
+      "roundTripEvidence": true,
+      "evidenceRequests": [
+        3
+      ],
+      "finalCount": 1,
+      "finalReason": "completed",
+      "finalMarker": true,
+      "unparsedLines": 0,
+      "transportVerified": true
+    },
+    {
+      "id": "C",
+      "fixture": {
+        "file": "C.json",
+        "plan": {
+          "days": 1,
+          "budget": {
+            "amount": "80",
+            "currency": "CNY"
+          },
+          "activities": [
+            {
+              "poi_name": "海湾展馆",
+              "day": 1,
+              "start": "09:00",
+              "end": "11:00",
+              "cost": {
+                "amount": "80",
+                "currency": "CNY"
+              }
+            },
+            {
+              "poi_name": "印刷工坊",
+              "day": 1,
+              "start": "13:00",
+              "end": "15:00",
+              "cost": {
+                "amount": "0",
+                "currency": "CNY"
+              }
+            }
+          ]
+        }
+      },
+      "directExit": 0,
+      "states": {
+        "budget_conformance": "NOT_APPLICABLE",
+        "budget_total": "SATISFIED",
+        "logical_consistency": "SATISFIED",
+        "opening_hours": "UNDECIDABLE",
+        "temporal_consistency": "SATISFIED",
+        "transit_feasibility": "UNDECIDABLE"
+      },
+      "reportExit": 0,
+      "evidence": {
+        "semantics": "semantics-v1.1",
+        "ruleset": "458b9a1a44389bac70c181cd32635e12e033fe804f3a9ae70ca0e6ea9a38d9a1",
+        "adapter": "canonical",
+        "lostFields": [],
+        "rules": {
+          "budget_conformance": {
+            "elements": [],
+            "source": {},
+            "elementStates": null
+          },
+          "budget_total": {
+            "elements": [
+              0,
+              1
+            ],
+            "source": {
+              "海湾展馆": "80",
+              "印刷工坊": "0",
+              "<limit>": "80 CNY",
+              "<known_subtotal>": "80 CNY"
+            },
+            "elementStates": null
+          },
+          "logical_consistency": {
+            "elements": [
+              0,
+              1
+            ],
+            "source": {
+              "activity[0]": "day 1 09:00-11:00 海湾展馆",
+              "activity[1]": "day 1 13:00-15:00 印刷工坊"
+            },
+            "elementStates": {
+              "0": "SATISFIED",
+              "1": "SATISFIED"
+            }
+          },
+          "opening_hours": {
+            "elements": [
+              0,
+              1
+            ],
+            "source": {},
+            "elementStates": {
+              "0": "UNDECIDABLE",
+              "1": "UNDECIDABLE"
+            }
+          },
+          "temporal_consistency": {
+            "elements": [
+              0,
+              1
+            ],
+            "source": {
+              "activities[0]:海湾展馆": "day 1 09:00-11:00 = minutes [540, 660) of trip",
+              "activities[1]:印刷工坊": "day 1 13:00-15:00 = minutes [780, 900) of trip"
+            },
+            "elementStates": {
+              "0": "SATISFIED",
+              "1": "SATISFIED"
+            }
+          },
+          "transit_feasibility": {
+            "elements": [
+              0,
+              1
+            ],
+            "source": {},
+            "elementStates": {
+              "0": "UNDECIDABLE",
+              "1": "UNDECIDABLE"
+            }
+          }
+        },
+        "aggregation": {
+          "strict": 0.6,
+          "lenient": 1,
+          "scoped": 1,
+          "decidability_rate": 0.6,
+          "error_rate": 0,
+          "run_valid": true
+        },
+        "elementAggregation": {
+          "unit": "one (constraint, activity) judgement",
+          "satisfied": 4,
+          "violated": 0,
+          "undecidable": 4,
+          "strict": 0.5,
+          "lenient": 1,
+          "scoped": 1,
+          "counted": [
+            "logical_consistency",
+            "opening_hours",
+            "temporal_consistency",
+            "transit_feasibility"
+          ],
+          "not_counted": [
+            "budget_total (SATISFIED)"
+          ]
+        }
+      },
+      "dshExit": 0,
+      "pwshWarnings": 2,
+      "requests": 3,
+      "skillBodyInRequest": true,
+      "tool": "pwsh",
+      "callCount": 1,
+      "returnCount": 1,
+      "commandMatched": true,
+      "paired": true,
+      "toolStatus": "completed",
+      "truncated": false,
+      "observedMarker": null,
+      "contentMatchesBaseline": true,
+      "roundTripEvidence": true,
+      "evidenceRequests": [
+        3
+      ],
+      "finalCount": 1,
+      "finalReason": "completed",
+      "finalMarker": true,
+      "unparsedLines": 0,
+      "transportVerified": true
+    },
+    {
+      "id": "D",
+      "fixture": {
+        "file": "D.json",
+        "plan": {
+          "days": 1,
+          "budget": {
+            "amount": "80",
+            "currency": "CNY"
+          },
+          "activities": [
+            {
+              "poi_name": "海湾展馆",
+              "day": 1,
+              "start": "09:00",
+              "end": "11:00",
+              "cost": {
+                "amount": "80",
+                "currency": "CNY"
+              }
+            },
+            {
+              "poi_name": "印刷工坊",
+              "day": 1,
+              "start": "10:30",
+              "end": "15:00"
+            }
+          ]
+        }
+      },
+      "directExit": 1,
+      "states": {
+        "budget_conformance": "NOT_APPLICABLE",
+        "budget_total": "UNDECIDABLE",
+        "logical_consistency": "SATISFIED",
+        "opening_hours": "UNDECIDABLE",
+        "temporal_consistency": "VIOLATED",
+        "transit_feasibility": "UNDECIDABLE"
+      },
+      "reportExit": 1,
+      "evidence": {
+        "semantics": "semantics-v1.1",
+        "ruleset": "aaf1f0480eea66c0ea36d610dcc413ade33d951a5e013c7322fcf549039fef6e",
+        "adapter": "canonical",
+        "lostFields": [],
+        "rules": {
+          "budget_conformance": {
+            "elements": [],
+            "source": {},
+            "elementStates": null
+          },
+          "budget_total": {
+            "elements": [
+              1
+            ],
+            "source": {
+              "海湾展馆": "80",
+              "印刷工坊": "<missing>",
+              "<limit>": "80 CNY",
+              "<known_subtotal>": "80 CNY"
+            },
+            "elementStates": null
+          },
+          "logical_consistency": {
+            "elements": [
+              0,
+              1
+            ],
+            "source": {
+              "activity[0]": "day 1 09:00-11:00 海湾展馆",
+              "activity[1]": "day 1 10:30-15:00 印刷工坊"
+            },
+            "elementStates": {
+              "0": "SATISFIED",
+              "1": "SATISFIED"
+            }
+          },
+          "opening_hours": {
+            "elements": [
+              0,
+              1
+            ],
+            "source": {},
+            "elementStates": {
+              "0": "UNDECIDABLE",
+              "1": "UNDECIDABLE"
+            }
+          },
+          "temporal_consistency": {
+            "elements": [
+              0,
+              1
+            ],
+            "source": {
+              "activities[0]:海湾展馆": "day 1 09:00-11:00 = minutes [540, 660) of trip",
+              "activities[1]:印刷工坊": "day 1 10:30-15:00 = minutes [630, 900) of trip"
+            },
+            "elementStates": {
+              "0": "VIOLATED",
+              "1": "VIOLATED"
+            }
+          },
+          "transit_feasibility": {
+            "elements": [
+              0,
+              1
+            ],
+            "source": {},
+            "elementStates": {
+              "0": "UNDECIDABLE",
+              "1": "UNDECIDABLE"
+            }
+          }
+        },
+        "aggregation": {
+          "strict": 0.2,
+          "lenient": 0.8,
+          "scoped": 0.5,
+          "decidability_rate": 0.4,
+          "error_rate": 0,
+          "run_valid": true
+        },
+        "elementAggregation": {
+          "unit": "one (constraint, activity) judgement",
+          "satisfied": 2,
+          "violated": 2,
+          "undecidable": 4,
+          "strict": 0.25,
+          "lenient": 0.75,
+          "scoped": 0.5,
+          "counted": [
+            "logical_consistency",
+            "opening_hours",
+            "temporal_consistency",
+            "transit_feasibility"
+          ],
+          "not_counted": [
+            "budget_total (UNDECIDABLE)"
+          ]
+        }
+      },
+      "dshExit": 0,
+      "pwshWarnings": 2,
+      "requests": 3,
+      "skillBodyInRequest": true,
+      "tool": "pwsh",
+      "callCount": 1,
+      "returnCount": 1,
+      "commandMatched": true,
+      "paired": true,
+      "toolStatus": "completed",
+      "truncated": false,
+      "observedMarker": 1,
+      "contentMatchesBaseline": true,
+      "roundTripEvidence": true,
+      "evidenceRequests": [
+        3
+      ],
+      "finalCount": 1,
+      "finalReason": "completed",
+      "finalMarker": true,
+      "unparsedLines": 0,
+      "transportVerified": true
+    },
+    {
+      "id": "T3-11",
+      "fixture": {
+        "demo": "visa-free-china-2026",
+        "claim": "T3-11",
+        "citeRef": "41901a0614ffc6d47b5c9cf0420be3de99465ad9"
+      },
+      "directExit": 0,
+      "claim": "T3-11 KILL",
+      "ledgerOk": true,
+      "dshExit": 0,
+      "pwshWarnings": 2,
+      "requests": 3,
+      "skillBodyInRequest": true,
+      "tool": "pwsh",
+      "callCount": 1,
+      "returnCount": 1,
+      "commandMatched": true,
+      "paired": true,
+      "toolStatus": "completed",
+      "truncated": false,
+      "observedMarker": null,
+      "contentMatchesBaseline": true,
+      "roundTripEvidence": true,
+      "evidenceRequests": [
+        3
+      ],
+      "finalCount": 1,
+      "finalReason": "completed",
+      "finalMarker": true,
+      "unparsedLines": 0,
+      "transportVerified": true
+    },
+    {
+      "id": "T1-99",
+      "fixture": {
+        "demo": "visa-free-china-2026",
+        "claim": "T1-99",
+        "citeRef": "41901a0614ffc6d47b5c9cf0420be3de99465ad9"
+      },
+      "directExit": 1,
+      "claim": null,
+      "diagnostic": "missing-claim",
+      "dshExit": 0,
+      "pwshWarnings": 2,
+      "requests": 3,
+      "skillBodyInRequest": true,
+      "tool": "pwsh",
+      "callCount": 1,
+      "returnCount": 1,
+      "commandMatched": true,
+      "paired": true,
+      "toolStatus": "completed",
+      "truncated": false,
+      "observedMarker": 1,
+      "contentMatchesBaseline": true,
+      "roundTripEvidence": true,
+      "evidenceRequests": [
+        3
+      ],
+      "finalCount": 1,
+      "finalReason": "completed",
+      "finalMarker": true,
+      "unparsedLines": 0,
+      "transportVerified": true
+    },
+    {
+      "id": "missing",
+      "fixture": {
+        "file": "missing.json",
+        "present": false
+      },
+      "directExit": 64,
+      "diagnostic": "missing-input",
+      "dshExit": 0,
+      "pwshWarnings": 2,
+      "requests": 3,
+      "skillBodyInRequest": true,
+      "tool": "pwsh",
+      "callCount": 1,
+      "returnCount": 1,
+      "commandMatched": true,
+      "paired": true,
+      "toolStatus": "completed",
+      "truncated": false,
+      "observedMarker": 64,
+      "contentMatchesBaseline": true,
+      "roundTripEvidence": true,
+      "evidenceRequests": [
+        3
+      ],
+      "finalCount": 1,
+      "finalReason": "completed",
+      "finalMarker": true,
+      "unparsedLines": 0,
+      "transportVerified": true
+    },
+    {
+      "id": "T4-01",
+      "fixture": {
+        "demo": "visa-free-china-2026",
+        "claim": "T4-01",
+        "citeRef": "41901a0614ffc6d47b5c9cf0420be3de99465ad9"
+      },
+      "directExit": 0,
+      "claim": "T4-01 FIX",
+      "ledgerOk": true,
+      "dshExit": 0,
+      "pwshWarnings": 2,
+      "requests": 3,
+      "skillBodyInRequest": true,
+      "tool": "pwsh",
+      "callCount": 1,
+      "returnCount": 1,
+      "commandMatched": true,
+      "paired": true,
+      "toolStatus": "completed",
+      "truncated": false,
+      "observedMarker": null,
+      "contentMatchesBaseline": true,
+      "roundTripEvidence": true,
+      "evidenceRequests": [
+        3
+      ],
+      "finalCount": 1,
+      "finalReason": "completed",
+      "finalMarker": true,
+      "unparsedLines": 0,
+      "transportVerified": true
+    }
+  ]
+}

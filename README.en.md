@@ -32,6 +32,14 @@ The stories are fictional and the scenes are composites. The separate experiment
 
 For a custom day, `start_windows` in [lake_hours.py](tools/lake_hours.py) returns the first and last starts that keep the best reserve and the closing times that constrain them. [arrival.js](docs/assets/arrival.js) works backwards from a strict deadline. See the [examples](TIMING.md#english-guide).
 
+## Two commands return 1. Which would you retry?
+
+One ticket costs ¥80 on a ¥79 budget. A travel checker flags the overspend. A citation checker cannot find a claim. Both commands return 1. What evidence would change your next step?
+
+[Try four pairs](https://velvet8418.github.io/tripverify-lab/en/dsh/) · [中文](https://velvet8418.github.io/tripverify-lab/dsh/) · [Replay eight examples](examples/dsh/README.en.md) · [Share a counterexample](https://github.com/VelVet8418/tripverify-lab/discussions/categories/show-and-tell)
+
+This independent, unofficial exercise uses real commands and scripted model replies in two versions of DeepSeek Harness. It uses fictional plans and a public demo ledger.
+
 ## How much time is left?
 
 Between two consecutive visits on the same day, the gap has to cover the travel time reported in the plan. In Hangzhou, all eight transfers fit in A. Seven of the 16 fall short in B. Keep the visit order, durations and daily limits of B. Add an equal buffer to every transfer, then maximize the smallest margin between any visit and its opening or closing time.

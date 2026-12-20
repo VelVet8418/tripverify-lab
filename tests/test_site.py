@@ -37,7 +37,8 @@ class SiteTests(unittest.TestCase):
                 self.pages[en, city] = path, Scan(path.read_text(encoding='utf8'))
 
     def test_generator_and_alternate_editions(self):
-        self.assertEqual({p for p, _ in self.pages.values()}, set(site.DOCS.rglob('*.html')))
+        standalone = {site.DOCS / path for path in ('dsh/index.html', 'en/dsh/index.html')}
+        self.assertEqual({p for p, _ in self.pages.values()} | standalone, set(site.DOCS.rglob('*.html')))
         for (en, city), (path, scan) in self.pages.items():
             with self.subTest(path=path):
                 self.assertEqual(path.read_bytes(), site.render(en, city).encode())

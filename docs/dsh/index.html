@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN" class="zh dsh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>两条命令，一次判断 · 非官方 DSH 练习 | TripVerify Lab</title>
+  <meta name="description" content="对照八次真实的本地 DSH 运行，和同伴一起判断退出码能证明什么。模型回复由本地脚本模拟。">
+  <meta name="theme-color" content="#eef2ff">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://velvet8418.github.io/tripverify-lab/dsh/">
+  <link rel="alternate" hreflang="zh-CN" href="https://velvet8418.github.io/tripverify-lab/dsh/">
+  <link rel="alternate" hreflang="en" href="https://velvet8418.github.io/tripverify-lab/en/dsh/">
+  <link rel="alternate" hreflang="x-default" href="https://velvet8418.github.io/tripverify-lab/dsh/">
+  <meta property="og:site_name" content="TripVerify Lab">
+  <meta property="og:title" content="两条命令，一次判断 · 非官方 DSH 练习 | TripVerify Lab">
+  <meta property="og:description" content="对照八次真实的本地 DSH 运行，和同伴一起判断退出码能证明什么。模型回复由本地脚本模拟。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://velvet8418.github.io/tripverify-lab/dsh/">
+<style>
+:root{--paper:#eef2ff;--ink:#14224c;--blue:#143fc4;--aqua:#9aedec;--gold:#ffdd75;--lilac:#d9e0fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+main{max-width:970px;padding:24px 30px 20px;margin:auto}
+header,.rounds,nav,.legend,.paging,.receipts,.note{display:flex;align-items:center}
+header,.rounds{justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid #c7d0e6}
+header a{font-weight:700;text-decoration:none}
+header a:hover{text-decoration:underline}
+.language{font-size:14px;line-height:1.5;border:1px solid #a6b9e5;padding:5px 13px;border-radius:18px}
+.language:hover{background:#fff}
+.rounds{margin-bottom:5px;font-weight:750;font-size:19px}
+.context{color:#39496f;max-width:62em;font-size:14px}
+html[lang="en"] body{font-family:Arial,"Segoe UI",sans-serif}
+.mark{display:flex;align-items:center;gap:9px;font-weight:750}
+.mark svg{width:31px;height:31px}
+small{font-size:13px;color:#415078}
+nav{gap:8px}
+nav button{width:34px;height:34px;border:1px solid #b8c4e2;background:transparent;border-radius:50%;color:var(--ink);padding:0}
+nav button[aria-current=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button{font:inherit;font-weight:700;cursor:pointer}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c63659;outline-offset:4px}
+button:active{transform:translateY(1px)}
+h1{font-weight:850;letter-spacing:-.035em;font-size:clamp(30px,4.7vw,49px);margin:20px 0 4px;line-height:1.22;text-wrap:balance}
+p{margin:0}
+.lead{font-size:17px;color:#39496f;max-width:44em;margin:8px 0 21px}
+.band{padding:19px 24px 23px;background:var(--blue);color:white;border-radius:21px}
+.legend{justify-content:center;gap:15px;flex-wrap:wrap;font-size:14px}
+.legend span{display:flex;align-items:center;gap:5px}.legend b{font-family:Consolas,monospace;color:var(--aqua);font-size:16px}
+.receipts{gap:19px;align-items:stretch;margin:17px 0 0}
+article{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;background:white;color:var(--ink);border-radius:6px;overflow:hidden}
+.ticket{display:flex;align-items:stretch;flex:1;min-height:143px}
+.job{flex:1;min-width:0;overflow-wrap:anywhere;padding:20px 12px 18px 21px;display:flex;flex-direction:column;justify-content:center}
+.job b{display:block;font-size:14px;line-height:1.4;color:#364d82}
+.job h2{margin:5px 0 7px;font-size:23px;letter-spacing:-.02em;line-height:1.35}
+.ref{font:15px/1.4 Consolas,monospace;overflow-wrap:anywhere}
+.stub{display:flex;justify-content:center;align-items:center;flex-direction:column;background:var(--aqua);min-width:100px;padding:12px;border-left:2px dashed var(--blue);position:relative}
+article+article .stub{background:var(--gold)}
+.stub:before,.stub:after{content:"";position:absolute;left:-9px;width:16px;height:16px;background:var(--blue);border-radius:50%}
+.stub:before{top:-8px}.stub:after{bottom:-8px}
+.stub strong{font:800 63px/1.13 Arial,sans-serif;letter-spacing:-.05em}
+.stub span{font-size:13px;font-weight:700}
+.proof{border-top:1px dashed #afbedf;padding:15px 20px 18px;background:#fff;font-size:15px;min-height:137px}
+.proof b{font-size:18px;line-height:1.4;display:block}
+.proof code{display:block;margin:6px 0 5px;overflow-wrap:anywhere;color:#143ba6;font:600 13px/1.45 Consolas,monospace}
+.proof p{color:#31405f}
+.paging{margin:20px 0 12px;justify-content:center;gap:18px}
+.paging button{border:0;border-radius:8px;padding:12px 26px;font-size:16px;color:#fff;background:var(--ink)}
+.paging .text{background:none;color:var(--blue);padding:12px 5px}
+[hidden]{display:none!important}
+.note{align-items:baseline;gap:14px;padding:16px 0 0;color:white}
+.note b{flex-shrink:0;color:var(--aqua)}
+details{border-top:1px solid #c7d0e6;margin-top:16px;padding:10px 0 5px;color:#334771;font-size:14px}
+summary{cursor:pointer;font-weight:700}details p{margin-top:8px;max-width:56em}
+table{width:100%;border-collapse:collapse;margin:10px 0;text-align:left}
+td,th{padding:6px 7px;border-bottom:1px solid #c7d0e6;overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:3px}
+footer{margin-top:12px;display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.links a{display:inline-block;padding:4px 0;font-size:14px}
+.links a:first-child,.links a:nth-child(2){font-weight:700}
+footer small{width:100%}
+nav button:hover{border-color:var(--ink)}
+html[lang="en"] .stub{max-width:106px;text-align:center}
+html[lang="en"] .note b{max-width:9em}
+html[lang="en"] .paging button{padding-inline:18px}
+html[lang="en"] .paging .text{padding-inline:4px}
+@media(max-width:680px){
+main{padding:15px 14px 20px}.mark{font-size:14px;gap:5px}.mark svg{width:23px;height:23px}
+header{padding-bottom:10px;margin-bottom:12px}.rounds{font-size:16px;gap:8px}.context{font-size:13px}
+nav{gap:5px}nav button{width:30px;height:30px;font-size:14px}h1{margin-top:21px;line-height:1.25;font-size:30px}.lead{font-size:15px;margin-bottom:16px}
+.band{padding:14px 12px;border-radius:14px}.legend{gap:4px 12px;justify-content:flex-start;padding:0 2px;font-size:12px}.legend b{font-size:13px}.receipts{flex-direction:column;gap:12px;margin-top:12px}
+.ticket{min-height:99px}.job{padding:12px 10px 12px 15px}.job b{font-size:12px}.job h2{font-size:19px;margin:3px 0}.ref{font-size:13px}
+.stub{min-width:87px;padding:8px}.stub strong{font-size:49px}.stub span{font-size:12px}
+.note{gap:7px;display:block;font-size:14px;padding:12px 2px 2px}.note b{margin-right:9px}.note p{display:inline}
+.proof{padding:11px 15px 12px;font-size:14px;min-height:0}.proof b{font-size:16px}.paging{gap:12px;margin:16px 0}
+.paging button{padding:12px 20px;font-size:15px}
+html[lang="en"] .paging button{padding:11px 12px;font-size:14px}
+html[lang="en"] .paging .text{padding-inline:4px}
+html[lang="en"] .stub{min-width:81px;max-width:85px}
+html[lang="en"] .rounds{row-gap:6px}.links{gap:3px 16px}
+table{table-layout:fixed}.links a{font-size:13px}
+footer{gap:6px}small{font-size:12px}td,th{font-size:12px;padding:4px}
+}
+@media(max-width:380px){.rounds{font-size:15px}nav{gap:4px}nav button{width:28px;height:28px}.legend{column-gap:10px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="mark" href="../index.html" aria-label="返回 TripVerify Lab 首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#143fc4" d="M1 4h21v24H1z"/><path fill="#14224c" d="M24 4h7v24h-7z"/><path d="m6 15 4 5 8-10" fill="none" stroke="#9aedec" stroke-width="3"/></svg>TripVerify Lab</a>
+    <a href="../en/dsh/index.html" class="language" lang="en" hreflang="en" aria-label="English edition">English</a>
+  </header>
+  <div class="rounds">
+    <strong>两条命令，一次判断</strong>
+    <nav aria-label="选择题组"></nav>
+  </div>
+  <p class="context">非官方 DSH 同伴练习。八条记录来自真实宿主运行，模型回复由本地脚本模拟。</p>
+  <section aria-live="polite" aria-atomic="true" aria-labelledby="q">
+    <h1 id="q"></h1>
+    <p class="lead" id="lead"></p>
+    <div class="band">
+      <div class="legend" id="legend"></div>
+      <div class="receipts" id="tickets"></div>
+      <div class="note" id="note" hidden><b>再问一句</b><p></p></div>
+    </div>
+  </section>
+  <div class="paging">
+    <button id="reveal" aria-expanded="false" aria-controls="tickets note">揭开两份证据</button>
+    <button class="text" id="next">换下一组</button>
+  </div>
+  <noscript>请启用浏览器的 JavaScript 来切换题组和查看证据。</noscript>
+  <details>
+    <summary>怎么看这份记录？</summary>
+    <p>蓝框顶部显示 DSH 的退出码、工具状态和整轮状态。票面上的大数字是独立复跑同一条子命令得到的退出码。这里的成功运行没有额外打印 0。核验时还比对了工具调用编号、完整输出和后续请求中的证据。单项检查通过，仍需核对任务的其他要求。</p>
+    <table>
+      <thead><tr><th scope="col">本组输入</th><th scope="col">工具调用与结果</th><th scope="col">可见退出标记</th><th scope="col">含有证据的请求</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p>实测环境为 Windows、DSH 0.3.0-rc.4、TripVerify 0.3.0 和 cite-or-die 41901a0。真实的 DeepSeek Harness 命令行程序执行了预先指定的命令。本地脚本提供模拟回复，没有调用或评测真实模型。本页回放脱敏后的摘要，按事先写好的核验规则解释输出。</p>
+    <p>行程与价格均为虚构。引文判词来自公开的历史演示台账，不能据此判断现行出入境政策。</p>
+  </details>
+  <footer>
+    <div class="links">
+      <a href="https://github.com/VelVet8418/tripverify-lab/tree/main/examples/dsh">查看示例源码</a>
+      <a href="https://github.com/VelVet8418/tripverify-lab/discussions/categories/show-and-tell">参与讨论</a>
+      <a href="https://github.com/VelVet8418/tripverify">TripVerify</a>
+      <a href="https://github.com/VelVet8418/cite-or-die">cite-or-die</a>
+      <a href="https://github.com/deepseek-ai/deepseek-harness/discussions/16104">原讨论</a>
+    </div>
+    <small>非官方 DSH 教学示例 · AI 辅助制作 · 练习可离线使用，本页不执行命令</small>
+  </footer>
+</main>
+<script>
+const records={"A":{"id":"A","directExit":0,"dshExit":0,"finalReason":"completed","toolStatus":"completed","observedMarker":null,"states":{"budget_conformance":"NOT_APPLICABLE","budget_total":"UNDECIDABLE","logical_consistency":"SATISFIED","opening_hours":"UNDECIDABLE","temporal_consistency":"SATISFIED","transit_feasibility":"UNDECIDABLE"},"claim":null,"paired":true,"evidenceRequests":[3]},"B":{"id":"B","directExit":1,"dshExit":0,"finalReason":"completed","toolStatus":"completed","observedMarker":1,"states":{"budget_conformance":"NOT_APPLICABLE","budget_total":"VIOLATED","logical_consistency":"SATISFIED","opening_hours":"UNDECIDABLE","temporal_consistency":"SATISFIED","transit_feasibility":"UNDECIDABLE"},"claim":null,"paired":true,"evidenceRequests":[3]},"C":{"id":"C","directExit":0,"dshExit":0,"finalReason":"completed","toolStatus":"completed","observedMarker":null,"states":{"budget_conformance":"NOT_APPLICABLE","budget_total":"SATISFIED","logical_consistency":"SATISFIED","opening_hours":"UNDECIDABLE","temporal_consistency":"SATISFIED","transit_feasibility":"UNDECIDABLE"},"claim":null,"paired":true,"evidenceRequests":[3]},"D":{"id":"D","directExit":1,"dshExit":0,"finalReason":"completed","toolStatus":"completed","observedMarker":1,"states":{"budget_conformance":"NOT_APPLICABLE","budget_total":"UNDECIDABLE","logical_consistency":"SATISFIED","opening_hours":"UNDECIDABLE","temporal_consistency":"VIOLATED","transit_feasibility":"UNDECIDABLE"},"claim":null,"paired":true,"evidenceRequests":[3]},"T3-11":{"id":"T3-11","directExit":0,"dshExit":0,"finalReason":"completed","toolStatus":"completed","observedMarker":null,"states":null,"claim":"T3-11 KILL","paired":true,"evidenceRequests":[3]},"T1-99":{"id":"T1-99","directExit":1,"dshExit":0,"finalReason":"completed","toolStatus":"completed","observedMarker":1,"states":null,"claim":null,"paired":true,"evidenceRequests":[3]},"missing":{"id":"missing","directExit":64,"dshExit":0,"finalReason":"completed","toolStatus":"completed","observedMarker":64,"states":null,"claim":null,"paired":true,"evidenceRequests":[3]},"T4-01":{"id":"T4-01","directExit":0,"dshExit":0,"finalReason":"completed","toolStatus":"completed","observedMarker":null,"states":null,"claim":"T4-01 FIX","paired":true,"evidenceRequests":[3]}}
+const pairs=[
+ {keys:['B','T1-99'],q:'都是 1，哪条命令给了有效结果？',lead:'两个人各选一张票。只看退出码能做决定吗？说出你还想看到的证据。',ask:'如果把 1 一律归成运行失败，会漏掉什么？'},
+ {keys:['A','C'],q:'都是 0，哪张行程单能确认预算？',lead:'两团都有 80 元预算，第一张票都花了 80 元。试着推断第二张票的价格。',ask:'如果 0 元来自工作人员的猜测，应该怎么改这份判断？'},
+ {keys:['T3-11','T4-01'],q:'检查都通过了，能原样引用吗？',lead:'两条论断来自同一份历史演示台账。先说说一次结构检查能证明什么。',ask:'“找到了原句”和“原句支持这条主张”之间还差哪一步？'},
+ {keys:['D','missing'],q:'哪张该改时间，哪张该先补文件？',lead:'两次运行都结束了。给负责行程的人和负责工具的人各写一句话。',ask:'如果只收到 completed，却没有命令输出，还敢发出哪一句？'}
+]
+const copy={
+ B:['看行程预算','预算已经超了','已知票价 80 元，预算 79 元。第二张免费也超支。'],
+ 'T1-99':['查引文编号','没有这个编号','台账里没有 T1-99。先核对编号，不能给出判词。'],
+ A:['看行程预算','还不能确认','第二张票的价格没有填。不能擅自把未知费用当成 0 元。'],
+ C:['看行程预算','只算两张门票，刚好够','第二张票已明确免费。交通仍缺数据，不能保证准时抵达。'],
+ 'T3-11':['查引文依据','这条引文要撤下','引文说明名单更新时间，不能据此推断某一国免签政策的生效日。'],
+ 'T4-01':['查引文依据','修改后再复核','这条记录被标记为需要修改。台账结构检查通过，不能代替编辑判断。'],
+ D:['查活动时间','两站冲突半小时','第一站 11 点结束，下一站 10 点半就开始。先调整日程。'],
+ missing:['读一份行程','没有读到文件','找不到指定输入。先补文件，不能推断活动时间有问题。']
+}
+const labels={
+  round:n=>'第'+n+'组',exit:'DSH 退出',tool:'工具',turn:'整轮',childExit:'子命令退出码',
+  paired:'一致',unpaired:'待核对',absent:'无标记',request:ids=>'第 '+ids.join('、')+' 次',
+  hide:'收起证据',reveal:'揭开两份证据',first:'回到第一组',next:'换下一组'
+}
+const el=id=>document.getElementById(id)
+const nav=document.querySelector('nav')
+let idx=0, open=false
+function add(parent,tag,text,cls){
+  const e=document.createElement(tag)
+  if(text!=null) e.textContent=text
+  if(cls) e.className=cls
+  parent.append(e)
+  return e
+}
+pairs.forEach((_,i)=>{
+  const b=add(nav,'button',i+1)
+  b.setAttribute('aria-label',labels.round(i+1))
+  b.onclick=()=>show(i)
+})
+function show(i){
+  idx=i
+  open=false
+  render()
+}
+function render(){
+  const p=pairs[idx],a=records[p.keys[0]]
+  Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-current',i===idx?'true':'false'))
+  el('q').textContent=p.q
+  el('lead').textContent=p.lead
+  el('legend').replaceChildren()
+  for(const [k,v] of [[labels.exit,a.dshExit],[labels.tool,a.toolStatus],[labels.turn,a.finalReason]]){
+    add(add(el('legend'),'span',k),'b',v)
+  }
+  el('tickets').replaceChildren()
+  el('rows').replaceChildren()
+  for(const key of p.keys){
+    const d=records[key],m=copy[key],citation=key.startsWith('T')
+    const art=add(el('tickets'),'article')
+    const ticket=add(art,'div',null,'ticket')
+    const job=add(ticket,'div',null,'job')
+    add(job,'b',citation?'cite-or-die':'TripVerify')
+    add(job,'h2',m[0])
+    add(job,'div',citation?key:key+'.json','ref')
+    const stub=add(ticket,'div',null,'stub')
+    add(stub,'strong',d.directExit)
+    add(stub,'span',labels.childExit)
+    if(open){
+      const proof=add(art,'div',null,'proof')
+      add(proof,'b',m[1])
+      const code=key==='D'?'temporal_consistency = '+d.states.temporal_consistency:
+        d.states?'budget_total = '+d.states.budget_total:d.claim||(citation?'no such claim T1-99':'cannot read plan file')
+      add(proof,'code',code)
+      add(proof,'p',m[2])
+    }
+    const tr=add(el('rows'),'tr')
+    add(tr,'th',key).scope='row'
+    add(tr,'td',d.paired?labels.paired:labels.unpaired)
+    add(tr,'td',d.observedMarker===null?labels.absent:d.observedMarker)
+    add(tr,'td',labels.request(d.evidenceRequests))
+  }
+  el('note').hidden=!open
+  el('note').querySelector('p').textContent=p.ask
+  el('reveal').textContent=open?labels.hide:labels.reveal
+  el('reveal').setAttribute('aria-expanded',String(open))
+  el('next').textContent=idx===pairs.length-1?labels.first:labels.next
+}
+el('reveal').onclick=()=>{open=!open;render()}
+el('next').onclick=()=>{show((idx+1)%pairs.length);window.scrollTo(0,0)}
+render()
+</script>
+</body>
+</html>

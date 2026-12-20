@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" class="en dsh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Two commands, one decision · Unofficial DSH exercise | TripVerify Lab</title>
+  <meta name="description" content="Compare eight local DSH runs with a partner. What can an exit code tell you? A local script supplied the simulated model replies.">
+  <meta name="theme-color" content="#eef2ff">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://velvet8418.github.io/tripverify-lab/en/dsh/">
+  <link rel="alternate" hreflang="zh-CN" href="https://velvet8418.github.io/tripverify-lab/dsh/">
+  <link rel="alternate" hreflang="en" href="https://velvet8418.github.io/tripverify-lab/en/dsh/">
+  <link rel="alternate" hreflang="x-default" href="https://velvet8418.github.io/tripverify-lab/dsh/">
+  <meta property="og:site_name" content="TripVerify Lab">
+  <meta property="og:title" content="Two commands, one decision · Unofficial DSH exercise | TripVerify Lab">
+  <meta property="og:description" content="Compare eight local DSH runs with a partner. What can an exit code tell you? A local script supplied the simulated model replies.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://velvet8418.github.io/tripverify-lab/en/dsh/">
+<style>
+:root{--paper:#eef2ff;--ink:#14224c;--blue:#143fc4;--aqua:#9aedec;--gold:#ffdd75;--lilac:#d9e0fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+main{max-width:970px;padding:24px 30px 20px;margin:auto}
+header,.rounds,nav,.legend,.paging,.receipts,.note{display:flex;align-items:center}
+header,.rounds{justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid #c7d0e6}
+header a{font-weight:700;text-decoration:none}
+header a:hover{text-decoration:underline}
+.language{font-size:14px;line-height:1.5;border:1px solid #a6b9e5;padding:5px 13px;border-radius:18px}
+.language:hover{background:#fff}
+.rounds{margin-bottom:5px;font-weight:750;font-size:19px}
+.context{color:#39496f;max-width:62em;font-size:14px}
+html[lang="en"] body{font-family:Arial,"Segoe UI",sans-serif}
+.mark{display:flex;align-items:center;gap:9px;font-weight:750}
+.mark svg{width:31px;height:31px}
+small{font-size:13px;color:#415078}
+nav{gap:8px}
+nav button{width:34px;height:34px;border:1px solid #b8c4e2;background:transparent;border-radius:50%;color:var(--ink);padding:0}
+nav button[aria-current=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button{font:inherit;font-weight:700;cursor:pointer}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c63659;outline-offset:4px}
+button:active{transform:translateY(1px)}
+h1{font-weight:850;letter-spacing:-.035em;font-size:clamp(30px,4.7vw,49px);margin:20px 0 4px;line-height:1.22;text-wrap:balance}
+p{margin:0}
+.lead{font-size:17px;color:#39496f;max-width:44em;margin:8px 0 21px}
+.band{padding:19px 24px 23px;background:var(--blue);color:white;border-radius:21px}
+.legend{justify-content:center;gap:15px;flex-wrap:wrap;font-size:14px}
+.legend span{display:flex;align-items:center;gap:5px}.legend b{font-family:Consolas,monospace;color:var(--aqua);font-size:16px}
+.receipts{gap:19px;align-items:stretch;margin:17px 0 0}
+article{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;background:white;color:var(--ink);border-radius:6px;overflow:hidden}
+.ticket{display:flex;align-items:stretch;flex:1;min-height:143px}
+.job{flex:1;min-width:0;overflow-wrap:anywhere;padding:20px 12px 18px 21px;display:flex;flex-direction:column;justify-content:center}
+.job b{display:block;font-size:14px;line-height:1.4;color:#364d82}
+.job h2{margin:5px 0 7px;font-size:23px;letter-spacing:-.02em;line-height:1.35}
+.ref{font:15px/1.4 Consolas,monospace;overflow-wrap:anywhere}
+.stub{display:flex;justify-content:center;align-items:center;flex-direction:column;background:var(--aqua);min-width:100px;padding:12px;border-left:2px dashed var(--blue);position:relative}
+article+article .stub{background:var(--gold)}
+.stub:before,.stub:after{content:"";position:absolute;left:-9px;width:16px;height:16px;background:var(--blue);border-radius:50%}
+.stub:before{top:-8px}.stub:after{bottom:-8px}
+.stub strong{font:800 63px/1.13 Arial,sans-serif;letter-spacing:-.05em}
+.stub span{font-size:13px;font-weight:700}
+.proof{border-top:1px dashed #afbedf;padding:15px 20px 18px;background:#fff;font-size:15px;min-height:137px}
+.proof b{font-size:18px;line-height:1.4;display:block}
+.proof code{display:block;margin:6px 0 5px;overflow-wrap:anywhere;color:#143ba6;font:600 13px/1.45 Consolas,monospace}
+.proof p{color:#31405f}
+.paging{margin:20px 0 12px;justify-content:center;gap:18px}
+.paging button{border:0;border-radius:8px;padding:12px 26px;font-size:16px;color:#fff;background:var(--ink)}
+.paging .text{background:none;color:var(--blue);padding:12px 5px}
+[hidden]{display:none!important}
+.note{align-items:baseline;gap:14px;padding:16px 0 0;color:white}
+.note b{flex-shrink:0;color:var(--aqua)}
+details{border-top:1px solid #c7d0e6;margin-top:16px;padding:10px 0 5px;color:#334771;font-size:14px}
+summary{cursor:pointer;font-weight:700}details p{margin-top:8px;max-width:56em}
+table{width:100%;border-collapse:collapse;margin:10px 0;text-align:left}
+td,th{padding:6px 7px;border-bottom:1px solid #c7d0e6;overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:3px}
+footer{margin-top:12px;display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.links a{display:inline-block;padding:4px 0;font-size:14px}
+.links a:first-child,.links a:nth-child(2){font-weight:700}
+footer small{width:100%}
+nav button:hover{border-color:var(--ink)}
+html[lang="en"] .stub{max-width:106px;text-align:center}
+html[lang="en"] .note b{max-width:9em}
+html[lang="en"] .paging button{padding-inline:18px}
+html[lang="en"] .paging .text{padding-inline:4px}
+@media(max-width:680px){
+main{padding:15px 14px 20px}.mark{font-size:14px;gap:5px}.mark svg{width:23px;height:23px}
+header{padding-bottom:10px;margin-bottom:12px}.rounds{font-size:16px;gap:8px}.context{font-size:13px}
+nav{gap:5px}nav button{width:30px;height:30px;font-size:14px}h1{margin-top:21px;line-height:1.25;font-size:30px}.lead{font-size:15px;margin-bottom:16px}
+.band{padding:14px 12px;border-radius:14px}.legend{gap:4px 12px;justify-content:flex-start;padding:0 2px;font-size:12px}.legend b{font-size:13px}.receipts{flex-direction:column;gap:12px;margin-top:12px}
+.ticket{min-height:99px}.job{padding:12px 10px 12px 15px}.job b{font-size:12px}.job h2{font-size:19px;margin:3px 0}.ref{font-size:13px}
+.stub{min-width:87px;padding:8px}.stub strong{font-size:49px}.stub span{font-size:12px}
+.note{gap:7px;display:block;font-size:14px;padding:12px 2px 2px}.note b{margin-right:9px}.note p{display:inline}
+.proof{padding:11px 15px 12px;font-size:14px;min-height:0}.proof b{font-size:16px}.paging{gap:12px;margin:16px 0}
+.paging button{padding:12px 20px;font-size:15px}
+html[lang="en"] .paging button{padding:11px 12px;font-size:14px}
+html[lang="en"] .paging .text{padding-inline:4px}
+html[lang="en"] .stub{min-width:81px;max-width:85px}
+html[lang="en"] .rounds{row-gap:6px}.links{gap:3px 16px}
+table{table-layout:fixed}.links a{font-size:13px}
+footer{gap:6px}small{font-size:12px}td,th{font-size:12px;padding:4px}
+}
+@media(max-width:380px){.rounds{font-size:15px}nav{gap:4px}nav button{width:28px;height:28px}.legend{column-gap:10px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="mark" href="../index.html" aria-label="Back to the TripVerify Lab homepage"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#143fc4" d="M1 4h21v24H1z"/><path fill="#14224c" d="M24 4h7v24h-7z"/><path d="m6 15 4 5 8-10" fill="none" stroke="#9aedec" stroke-width="3"/></svg>TripVerify Lab</a>
+    <a href="../../dsh/index.html" class="language" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文">中文</a>
+  </header>
+  <div class="rounds">
+    <strong>Two commands, one decision</strong>
+    <nav aria-label="Choose a round"></nav>
+  </div>
+  <p class="context">An unofficial DSH exercise for two. The harness ran the commands in all eight cases. A local script simulated the model replies.</p>
+  <section aria-live="polite" aria-atomic="true" aria-labelledby="q">
+    <h1 id="q"></h1>
+    <p class="lead" id="lead"></p>
+    <div class="band">
+      <div class="legend" id="legend"></div>
+      <div class="receipts" id="tickets"></div>
+      <div class="note" id="note" hidden><b>Discuss together</b><p></p></div>
+    </div>
+  </section>
+  <div class="paging">
+    <button id="reveal" aria-expanded="false" aria-controls="tickets note">Reveal evidence</button>
+    <button class="text" id="next">Next round</button>
+  </div>
+  <noscript>Enable JavaScript in your browser to switch rounds and reveal the evidence.</noscript>
+  <details>
+    <summary>How to read the run records</summary>
+    <p>The top of the blue panel shows the DSH exit code, tool status and turn status. The large number on each ticket is the exit code from running that command separately. In these runs, DSH printed no extra marker for a zero exit code. We also matched tool calls to results by ID and checked the full output against the evidence in later requests. A single check only covers part of the task.</p>
+    <table>
+      <thead><tr><th scope="col">Input</th><th scope="col">Tool call and result</th><th scope="col">Exit marker shown</th><th scope="col">Request with evidence</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p>We used Windows, DSH 0.3.0-rc.4, TripVerify 0.3.0 and cite-or-die 41901a0. The actual DeepSeek Harness CLI ran a fixed set of commands. A local script supplied the replies. We did not call or evaluate a live model. This page replays redacted summaries and explains the results using rules written before the runs.</p>
+    <p>The itineraries and prices are fictional. The citation verdicts come from a public sample ledger of historical claims. They cannot establish current entry or exit requirements.</p>
+  </details>
+  <footer>
+    <div class="links">
+      <a href="https://github.com/VelVet8418/tripverify-lab/tree/main/examples/dsh">View example source</a>
+      <a href="https://github.com/VelVet8418/tripverify-lab/discussions/categories/show-and-tell">Join the discussion</a>
+      <a href="https://github.com/VelVet8418/tripverify">TripVerify</a>
+      <a href="https://github.com/VelVet8418/cite-or-die">cite-or-die</a>
+      <a href="https://github.com/deepseek-ai/deepseek-harness/discussions/16104">Original DSH thread</a>
+    </div>
+    <small>Unofficial DSH exercise made with AI assistance. Works offline. This page runs no commands.</small>
+  </footer>
+</main>
+<script>
+const records={"A":{"id":"A","directExit":0,"dshExit":0,"finalReason":"completed","toolStatus":"completed","observedMarker":null,"states":{"budget_conformance":"NOT_APPLICABLE","budget_total":"UNDECIDABLE","logical_consistency":"SATISFIED","opening_hours":"UNDECIDABLE","temporal_consistency":"SATISFIED","transit_feasibility":"UNDECIDABLE"},"claim":null,"paired":true,"evidenceRequests":[3]},"B":{"id":"B","directExit":1,"dshExit":0,"finalReason":"completed","toolStatus":"completed","observedMarker":1,"states":{"budget_conformance":"NOT_APPLICABLE","budget_total":"VIOLATED","logical_consistency":"SATISFIED","opening_hours":"UNDECIDABLE","temporal_consistency":"SATISFIED","transit_feasibility":"UNDECIDABLE"},"claim":null,"paired":true,"evidenceRequests":[3]},"C":{"id":"C","directExit":0,"dshExit":0,"finalReason":"completed","toolStatus":"completed","observedMarker":null,"states":{"budget_conformance":"NOT_APPLICABLE","budget_total":"SATISFIED","logical_consistency":"SATISFIED","opening_hours":"UNDECIDABLE","temporal_consistency":"SATISFIED","transit_feasibility":"UNDECIDABLE"},"claim":null,"paired":true,"evidenceRequests":[3]},"D":{"id":"D","directExit":1,"dshExit":0,"finalReason":"completed","toolStatus":"completed","observedMarker":1,"states":{"budget_conformance":"NOT_APPLICABLE","budget_total":"UNDECIDABLE","logical_consistency":"SATISFIED","opening_hours":"UNDECIDABLE","temporal_consistency":"VIOLATED","transit_feasibility":"UNDECIDABLE"},"claim":null,"paired":true,"evidenceRequests":[3]},"T3-11":{"id":"T3-11","directExit":0,"dshExit":0,"finalReason":"completed","toolStatus":"completed","observedMarker":null,"states":null,"claim":"T3-11 KILL","paired":true,"evidenceRequests":[3]},"T1-99":{"id":"T1-99","directExit":1,"dshExit":0,"finalReason":"completed","toolStatus":"completed","observedMarker":1,"states":null,"claim":null,"paired":true,"evidenceRequests":[3]},"missing":{"id":"missing","directExit":64,"dshExit":0,"finalReason":"completed","toolStatus":"completed","observedMarker":64,"states":null,"claim":null,"paired":true,"evidenceRequests":[3]},"T4-01":{"id":"T4-01","directExit":0,"dshExit":0,"finalReason":"completed","toolStatus":"completed","observedMarker":null,"states":null,"claim":"T4-01 FIX","paired":true,"evidenceRequests":[3]}}
+const pairs=[
+ {keys:['B','T1-99'],q:'Both exited with 1. Which gave a valid verdict?',lead:'Pick one ticket each. Can you decide from the exit codes alone? Tell your partner what else you would want to see.',ask:'What would you miss if you treated every exit code of 1 as a failed run?'},
+ {keys:['A','C'],q:'Both exited with 0. Which trip is within budget?',lead:'Each group has 80 yuan to spend. The first ticket costs 80 yuan in both plans. What can you infer about the price of the second ticket?',ask:'How would your verdict change if a staff member had only guessed that the second ticket was free?'},
+ {keys:['T3-11','T4-01'],q:'Both checks passed. Can you cite either claim as written?',lead:'Both claims come from the same historical sample ledger. What can a check of its structure establish?',ask:'You found the quoted passage. How would you check whether it supports the claim?'},
+ {keys:['D','missing'],q:'Which needs a new time, and which needs a file?',lead:'Both runs finished. Write one sentence for the trip planner and one for the person who ran the tool.',ask:'If all you received was “completed” without the command output, which message could you still send?'}
+]
+const copy={
+ B:['Check the trip budget','Already over budget','The first ticket costs 80 yuan against a budget of 79. Even a free second ticket would leave the trip over budget.'],
+ 'T1-99':['Look up a claim ID','No such claim ID','The ledger has no entry for T1-99. Check the ID before drawing a conclusion.'],
+ A:['Check the trip budget','The total is unknown','The second ticket has no listed price. A blank price cannot be counted as zero.'],
+ C:['Check the trip budget','Just enough for both tickets','The second ticket is explicitly free. With no transit data, you still cannot confirm an on-time arrival.'],
+ 'T3-11':['Check a citation','Drop this citation','The quote gives the date a list was updated. It cannot establish when a visa exemption took effect for a particular country.'],
+ 'T4-01':['Check a citation','Revise and check again','The ledger flags this entry for revision. A structural check leaves the editorial decision to you.'],
+ D:['Check the schedule','A 30-minute overlap','The first visit ends at 11:00 a.m. and the next starts at 10:30 a.m. Adjust the schedule.'],
+ missing:['Read a trip plan','File not found','Supply the missing input file first. There is no evidence yet of a scheduling problem.']
+}
+const labels={
+  round:n=>'Round '+n,exit:'DSH exit',tool:'Tool',turn:'Turn',childExit:'Child exit code',
+  paired:'Matched',unpaired:'Check pairing',absent:'None',request:ids=>'No. '+ids.join(', '),
+  hide:'Hide evidence',reveal:'Reveal evidence',first:'Back to round 1',next:'Next round'
+}
+const el=id=>document.getElementById(id)
+const nav=document.querySelector('nav')
+let idx=0, open=false
+function add(parent,tag,text,cls){
+  const e=document.createElement(tag)
+  if(text!=null) e.textContent=text
+  if(cls) e.className=cls
+  parent.append(e)
+  return e
+}
+pairs.forEach((_,i)=>{
+  const b=add(nav,'button',i+1)
+  b.setAttribute('aria-label',labels.round(i+1))
+  b.onclick=()=>show(i)
+})
+function show(i){
+  idx=i
+  open=false
+  render()
+}
+function render(){
+  const p=pairs[idx],a=records[p.keys[0]]
+  Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-current',i===idx?'true':'false'))
+  el('q').textContent=p.q
+  el('lead').textContent=p.lead
+  el('legend').replaceChildren()
+  for(const [k,v] of [[labels.exit,a.dshExit],[labels.tool,a.toolStatus],[labels.turn,a.finalReason]]){
+    add(add(el('legend'),'span',k),'b',v)
+  }
+  el('tickets').replaceChildren()
+  el('rows').replaceChildren()
+  for(const key of p.keys){
+    const d=records[key],m=copy[key],citation=key.startsWith('T')
+    const art=add(el('tickets'),'article')
+    const ticket=add(art,'div',null,'ticket')
+    const job=add(ticket,'div',null,'job')
+    add(job,'b',citation?'cite-or-die':'TripVerify')
+    add(job,'h2',m[0])
+    add(job,'div',citation?key:key+'.json','ref')
+    const stub=add(ticket,'div',null,'stub')
+    add(stub,'strong',d.directExit)
+    add(stub,'span',labels.childExit)
+    if(open){
+      const proof=add(art,'div',null,'proof')
+      add(proof,'b',m[1])
+      const code=key==='D'?'temporal_consistency = '+d.states.temporal_consistency:
+        d.states?'budget_total = '+d.states.budget_total:d.claim||(citation?'no such claim T1-99':'cannot read plan file')
+      add(proof,'code',code)
+      add(proof,'p',m[2])
+    }
+    const tr=add(el('rows'),'tr')
+    add(tr,'th',key).scope='row'
+    add(tr,'td',d.paired?labels.paired:labels.unpaired)
+    add(tr,'td',d.observedMarker===null?labels.absent:d.observedMarker)
+    add(tr,'td',labels.request(d.evidenceRequests))
+  }
+  el('note').hidden=!open
+  el('note').querySelector('p').textContent=p.ask
+  el('reveal').textContent=open?labels.hide:labels.reveal
+  el('reveal').setAttribute('aria-expanded',String(open))
+  el('next').textContent=idx===pairs.length-1?labels.first:labels.next
+}
+el('reveal').onclick=()=>{open=!open;render()}
+el('next').onclick=()=>{show((idx+1)%pairs.length);window.scrollTo(0,0)}
+render()
+</script>
+</body>
+</html>
