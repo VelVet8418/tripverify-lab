@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef2ff">
+<meta name="referrer" content="no-referrer">
+<title>四次作答，能交分数吗？ · TripVerify Lab</title>
+<meta name="description" content="一张船票，一笔预算。改动四格合成答卷，算一次逐条正确率和按题平均的 Pass@1。非官方 DeepInfer 练习。">
+<link rel="canonical" href="https://velvet8418.github.io/tripverify-lab/score/">
+<meta property="og:url" content="https://velvet8418.github.io/tripverify-lab/score/">
+<meta property="og:title" content="四次作答，能交分数吗？">
+<meta property="og:description" content="先猜再算。缺一份和截断一份，会怎样改变分母？">
+<style>
+:root{--sky:#eef2ff;--ink:#14224c;--blue:#143fc4;--mint:#9aedec;--sun:#ffdd75;--soft:#42547a;--line:#bfcae6;--teal:#00605b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.62 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+main{max-width:1016px;margin:auto;padding:22px 32px 30px}
+a{color:var(--blue);text-underline-offset:4px}
+button,select,input{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button{border-radius:9px;padding:10px 17px;line-height:1.45;font-weight:650;border:1px solid var(--ink);background:white}
+button:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+:focus-visible{outline:3px solid #a62f60;outline-offset:4px}
+.board :focus-visible{outline-color:var(--ink)}
+button:active{transform:translateY(1px)}
+header,.brand,.presets,.choices,.actions,.info,footer,.send,.links{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+header,.info,footer,.actions{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+header a{font-size:14px;text-decoration:none;font-weight:650}
+a:hover{text-decoration:underline}
+.brand{font-size:17px;gap:8px;color:var(--ink)}
+.brand svg{width:29px;height:29px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,4.6vw,48px);font-weight:800;letter-spacing:-.025em;line-height:1.25;margin:23px 0 7px;text-wrap:balance}
+.lede{color:var(--soft);font-size:17px;max-width:46em}
+.presets{gap:7px;margin:20px 0 12px}
+.presets button,.secondary{font-size:14px;border:1px solid #a3b3da;background:transparent;padding:8px 13px}
+.presets button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.board{background:var(--blue);border-radius:20px;color:white;padding:17px 22px 15px}
+.tickets{display:grid;gap:13px}
+.ticket{--tone:var(--mint);display:grid;grid-template-columns:1fr 26% 26%;border-radius:9px;color:var(--ink);background:white;position:relative}
+.ticket+.ticket{--tone:var(--sun)}
+.prompt{display:flex;align-items:center;background:var(--tone);padding:18px;gap:18px;position:relative;border-radius:8px 0 0 8px;border-right:2px dashed var(--blue)}
+.prompt:before,.prompt:after{content:"";position:absolute;right:-10px;width:18px;height:18px;background:var(--blue);border-radius:50%}
+.prompt:before{top:-9px}.prompt:after{bottom:-9px}
+.prompt svg{flex:none;width:67px;color:var(--ink)}
+.prompt h2{font-size:19px;line-height:1.3;margin-bottom:5px}
+.prompt p{font-size:15px;max-width:20em}
+label.slot{min-width:0;display:flex;justify-content:center;flex-direction:column;gap:4px;padding:12px 20px;position:relative}
+label.slot+label.slot{border-left:1px dashed #bdc8e0}
+.slot>span{font-size:13px;color:var(--soft)}
+.slot select{appearance:none;background:transparent;border:1px solid #a7b7d8;border-radius:7px;padding:9px 27px 9px 36px;width:100%;font-weight:700;height:49px;font-size:17px;line-height:1.25}
+.slot select:hover{border-color:var(--blue)}
+.selector{position:relative}
+.selector svg{position:absolute;right:11px;width:12px;top:calc(50% - 4px);pointer-events:none}
+.symbol{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:750 15px/1 Arial,sans-serif;pointer-events:none}
+[data-state=C] .symbol{background:var(--teal);color:white}
+[data-state=X] .symbol{background:#9b294e;color:white}
+[data-state=M] .symbol{border:2px dashed #56688b;color:#34496c}
+[data-state=T] .symbol{background:var(--sun);color:#6f4700}
+[data-state=M] select{border-style:dashed;color:#415479;background:#f2f6ff}
+.slot small{font-size:13px;line-height:1.4;color:var(--soft)}
+.info{margin:11px 1px 0;font-size:14px;gap:4px 13px}
+.info b{font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.guess{margin-top:16px;display:flex;align-items:center;gap:8px 15px;flex-wrap:wrap}
+.guess b{font-size:15px}
+.rates{display:flex;gap:6px;flex-wrap:wrap}
+.rates button{font-size:14px;padding:9px 12px;border:1px solid #a3b3da;color:var(--ink)}
+.rates button[aria-pressed=true]{color:var(--ink);background:var(--mint);border-color:var(--ink)}
+.actions{margin-top:15px}
+.choices{gap:8px}
+.choices button:first-child{background:var(--ink);color:white}
+.choices button[aria-pressed=true]{outline:3px solid #355de2;outline-offset:2px}
+#answer{margin:20px 0;background:white;border-left:5px solid var(--teal);border-radius:4px 12px 12px 4px;padding:19px 23px;scroll-margin-top:15px}
+#answer:focus-visible{outline:2px solid #526bb6;outline-offset:3px}
+#answer[data-decision=wait]{border-left-color:#ad5921}
+#verdict{font-size:21px;line-height:1.35}
+#why{margin-top:7px;color:#34496c;max-width:49em}
+.figures{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:15px 0}
+figure{margin:0}
+figcaption{font-weight:650;font-size:15px}
+figcaption code{font-size:14px;color:var(--soft);font-weight:500}
+.reading{display:flex;align-items:baseline;gap:12px;margin:2px 0}
+.reading strong{font:750 35px/1.3 "Segoe UI",Arial,sans-serif;letter-spacing:-.03em}
+.reading span{color:var(--soft);font-variant-numeric:tabular-nums;font-size:15px}
+.strip{display:flex;height:16px;gap:3px}
+.strip i{display:block;height:100%;background:#dce5fa}
+.strip i:first-child{border-radius:4px 0 0 4px}
+.strip i:last-child{border-radius:0 4px 4px 0}
+.strip i.win{background:var(--blue)}
+.strip i.start{margin-left:8px}
+.figures p{font-size:14px;margin-top:6px;color:var(--soft)}
+#next{font-weight:600;color:var(--teal)}
+#trail{margin-top:8px;color:var(--soft);font-size:14px}
+.help{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+details{padding:5px 0;font-size:14px;color:#34496c}
+summary{font-weight:650;display:list-item;color:var(--ink);padding:4px 0}
+details p{margin:5px 0 9px;max-width:54em}
+code{font:inherit;font-family:Consolas,monospace}
+footer{margin-top:12px;font-size:13px;color:var(--soft);align-items:baseline}
+footer p{max-width:47em}
+.send{margin-top:13px;font-size:14px}
+.send input{width:min(100%,440px);min-height:42px;padding:5px 10px;border:1px solid #8498c9;border-radius:4px}
+#shareNote{font-size:14px;color:var(--teal)}
+@media(max-width:780px){
+ main{padding:18px 20px}
+ .prompt svg{width:47px}.prompt{gap:12px;padding:15px}
+ .ticket{grid-template-columns:1fr 27% 27%}
+ label.slot{padding:12px 13px}
+}
+@media(max-width:670px){
+ main{padding:12px 14px 22px}
+ .brand{font-size:15px}.brand svg{width:25px;height:25px}
+ header{padding-bottom:10px}header a{font-size:13px}
+ h1{font-size:clamp(25px,7.65vw,33px);margin:19px 0 6px}
+ .lede{font-size:15px}.presets{margin:13px 0 11px;gap:5px;display:grid;grid-template-columns:repeat(3,1fr)}
+ .guess{margin-top:11px;gap:6px}
+ .rates{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%}
+ .rates button{font-size:14px;padding:10px 2px}
+ .guess b{font-size:14px}
+ .presets button{font-size:13px;padding:8px 10px}
+ .board{padding:12px;border-radius:14px}.tickets{gap:12px}
+ .ticket{grid-template-columns:1fr 1fr}
+ .prompt{grid-column:1/-1;border-right:none;border-bottom:2px dashed var(--blue);border-radius:8px 8px 0 0;padding:11px 13px;gap:11px}
+ .prompt:before,.prompt:after{width:7px;height:14px;top:auto;bottom:-8px}
+ .prompt:before{left:0;border-radius:0 8px 8px 0}.prompt:after{right:0;border-radius:8px 0 0 8px}
+ .prompt svg{width:45px}
+ .prompt h2{font-size:16px;margin-bottom:2px}
+ .prompt p{font-size:13px;line-height:1.5;max-width:none}
+ label.slot{padding:9px 12px 10px;gap:4px}
+ .slot select{height:45px;font-size:16px;padding:7px 22px 7px 34px}
+ .slot small,.slot>span{font-size:12px}
+ .selector svg{right:9px;width:10px}
+ .symbol{width:18px;height:18px;font-size:14px;left:9px}
+ .info{font-size:12px;line-height:1.5;margin-top:9px}
+ .actions{margin-top:14px;gap:12px}.choices{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .choices button{font-size:15px;padding:12px 6px}
+ #answer{padding:15px 13px;margin:14px 0 10px}
+ #verdict{font-size:18px}
+ #why,#next{font-size:15px}
+ .figures{grid-template-columns:1fr;gap:14px;margin:13px 0}
+ .reading strong{font-size:30px}
+ footer{gap:10px}
+}
+@media(max-width:365px){
+ main{padding-inline:10px}.presets button{padding:8px 7px}.board{padding:10px}
+ label.slot{padding-inline:9px}
+ .slot select{font-size:15px;padding-left:31px;padding-right:18px}
+ .selector svg{width:9px;right:6px}
+ .slot small{font-size:12px}
+ .symbol{left:7px;width:17px;height:17px}
+ .prompt svg{width:38px}.prompt{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+@media print{body{background:white}main{padding:0}.actions,.presets,.send,header a:last-child,.links,.help{display:none}.board,.strip,.symbol{print-color-adjust:exact;-webkit-print-color-adjust:exact}#answer{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a class="brand" href="https://velvet8418.github.io/tripverify-lab/"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#143fc4" d="M1 4h21v24H1z"/><path fill="#14224c" d="M24 4h7v24h-7z"/><path d="m6 15 4 5 8-10" fill="none" stroke="#9aedec" stroke-width="3"/></svg>TripVerify Lab</a>
+  <a href="https://velvet8418.github.io/tripverify-lab/dsh/">再玩一题 · 两条命令</a>
+</header>
+<h1>四次作答，能交分数吗？</h1>
+<p class="lede">两题各答两次。先把收到的答卷放在一起算正确率，再按题分别算、取平均。两个数字一样吗？</p>
+<noscript>请启用 JavaScript 试算。也可以在纸上试试，A 两次都对，B 只收到一份错答。两种算法会得到相同的数字吗？</noscript>
+<div class="presets" role="group" aria-label="选一种答卷，也可以直接改下方四格">
+  <button data-case="CCXM">少一份错答</button><button data-case="CMXX">少一份对答</button>
+  <button data-case="CCXX">收齐四份</button><button data-case="CTXX">截断一次</button>
+  <button data-case="CCMM">只收到 A</button><button data-case="MMMM">四格全空</button>
+</div>
+<div class="board" aria-label="合成答卷" role="group">
+ <div class="tickets">
+  <section class="ticket" id="a" aria-labelledby="taskA">
+   <div class="prompt">
+    <svg viewBox="0 0 80 76" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+     <path fill="#fff" d="M19 42V27h10V16h22v11h9v15"/><path d="M40 16V7h12v5M20 28h39M27 34h3m8 0h3m8 0h3"/>
+     <path fill="#143fc4" d="M8 42h64L60 57H20Z"/><path stroke="#fff" d="M23 48h31"/>
+     <path d="M5 60q7-6 14 0t14 0t14 0t14 0t14 0M13 68q7-6 14 0t14 0t14 0t14 0"/>
+    </svg>
+    <div><h2 id="taskA">A　渡口的船票</h2><p>两张船票用掉一张，还剩几张？</p></div>
+   </div>
+  </section>
+  <section class="ticket" id="b" aria-labelledby="taskB">
+   <div class="prompt">
+    <svg viewBox="0 0 80 76" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+     <path d="M18 54 8 21l56-14 9 34" fill="#fff"/><g transform="rotate(8 40 45)">
+      <path fill="#fff" d="M7 23h66v13a8 8 0 0 0 0 16v12H7V52a8 8 0 0 0 0-16Z"/>
+      <path d="M54 25v35" stroke-dasharray="3 6"/><circle cx="32" cy="43.5" r="15" fill="#ffdd75"/>
+      <path d="m26 36 6 8 6-8m-6 8v9m-6-9h12m-11 5h10"/>
+     </g>
+    </svg>
+    <div><h2 id="taskB">B　园门口的预算</h2><p>门票要 80 元，预算 79 元。超出几元？</p></div>
+   </div>
+  </section>
+ </div>
+ <div class="info"><span>改任意一格再判断。两题的标准答案都是 1。</span><b id="count" aria-live="polite"></b></div>
+</div>
+<template id="slot">
+ <label class="slot">
+  <span class="place"></span>
+  <span class="selector">
+   <select>
+    <option value="C">答对</option><option value="X">答错</option><option value="M">缺失</option><option value="T">截断</option>
+   </select>
+   <b class="symbol" aria-hidden="true"></b>
+   <svg viewBox="0 0 12 8" fill="none" stroke="#14224c" stroke-width="1.8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>
+  </span>
+  <small></small>
+ </label>
+</template>
+<div class="guess" role="group" aria-label="先猜哪种算法的分数更高，可跳过">
+ <b>先猜哪边更高（可选）</b>
+ <div class="rates">
+  <button data-guess="micro">按答卷</button><button data-guess="macro">按题目</button>
+  <button data-guess="same">一样高</button><button data-guess="empty">无分数</button>
+ </div>
+</div>
+<div class="actions">
+ <div class="choices" role="group" aria-label="是否收齐了计划中的四条记录？点选后查看计算">
+  <button id="yes" aria-controls="answer">可以按计划汇总</button>
+  <button id="no" aria-controls="answer">先补记录</button>
+ </div>
+ <button class="secondary" id="copy">复制这道题的链接</button>
+</div>
+<div id="send" class="send" hidden><span id="shareNote" role="status"></span><input type="text" readonly aria-label="仅含题面的链接" id="link" hidden></div>
+<section id="answer" aria-labelledby="verdict" tabindex="-1" hidden>
+ <h2 id="verdict"></h2><p id="why"></p>
+ <div class="figures" id="figures">
+  <figure id="micro">
+   <figcaption>按收到的答卷平均　<code>score</code></figcaption>
+   <div class="reading"><strong></strong><span></span></div>
+   <div class="strip" aria-hidden="true"></div><p></p>
+  </figure>
+  <figure id="macro">
+   <figcaption>按有记录的题目平均　<code>Pass@1</code></figcaption>
+   <div class="reading"><strong></strong><span></span></div>
+   <div class="strip" aria-hidden="true"></div><p></p>
+  </figure>
+ </div>
+ <p id="next"></p><p id="trail"></p>
+</section>
+<div class="help">
+ <details>
+  <summary>为什么缺失和截断要分开？</summary>
+  <p>缺失表示没有对应的记录，连分母也不加。截断表示记录已收到，但没正常结束。这里特意让截断的文字里出现正确数字 1，仍依照固定版本的规则判错。四份都在时，汇总也应交代截断数。</p>
+  <p>每格对应一个固定的题号和采样序号。逐条计算时，每份收到的答卷各占一份。按题计算时，先分别算每道题的正确率，再对有答卷的题求平均。如果整道题没有记录，现有平均值无法代表原计划的两道题。</p>
+  <p>本题里“可以按计划汇总”只表示四格都收到了。它不保证结果有代表性，也不能说明模型效果。链接只含四格的状态，打开时要重新做决定。页面不收集或保存你的选择。</p>
+ </details>
+ <details>
+  <summary>怎样核对这份练习？</summary>
+  <p>这是一个非官方 DeepInfer 练习。网页用本地算式模拟固定的四个位置，只用合成答卷。AI 助手在 Windows 上用固定版 <a href="https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/eval/score.py">规则评分器</a>与<a href="https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/eval/common/passk.py">按题计算代码</a>核对了 256 种组合，未运行模型。</p>
+  <p>四格顺序为 A0、A1、B0、B1。C 表示答对，X 表示答错，M 表示缺失，T 表示截断。可在<a href="https://github.com/VelVet8418/tripverify-lab/tree/main/examples/score">复跑说明</a>中用四位代码核对任一题。网页本身不执行外部命令。</p>
+ </details>
+</div>
+<footer>
+ <p>非官方练习。AI 助手制作并在本机复验，全部答卷均为合成示例。</p>
+ <div class="links"><a href="https://github.com/VelVet8418/tripverify-lab/discussions/4">退出码不变，建议怎么变？</a></div>
+</footer>
+</main>
+<script id="arithmetic">
+"use strict";
+function scoreSheet(code) {
+  if (typeof code !== "string" || !/^[CXMT]{4}$/.test(code)) throw new TypeError("四格题面无效");
+  const groups = [code.slice(0, 2), code.slice(2)].map(pair => [...pair].filter(c => c !== "M"));
+  const seen = groups.filter(g => g.length);
+  if (seen.length === 0) return null;
+  const rows = seen.flat();
+  const correct = g => g.filter(x => x === "C").length;
+  return {
+    num_tasks:seen.length, num_rollouts:rows.length, expected_rollouts:4,
+    score:correct(rows) / rows.length,
+    "Pass@1":seen.reduce((n, g) => n + correct(g) / g.length, 0) / seen.length,
+    coverage_complete:rows.length === 4, truncated_rollouts:rows.filter(x => x === "T").length,
+    missing_tasks:2 - seen.length
+  };
+}
+</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const names = ["A0", "A1", "B0", "B1"];
+const states = {
+  C:["✓","答 1，正常结束"], X:["×","答 0，正常结束"],
+  M:["","没有收到答卷"], T:["!","答 1，未正常结束"]
+};
+const presets = [...document.querySelectorAll("[data-case]")];
+const slots = names.map((id, index) => {
+  const block = byId("slot").content.firstElementChild.cloneNode(true);
+  const select = block.querySelector("select");
+  const place = id + (index % 2 === 0 ? "　第一次" : "　第二次");
+  block.querySelector(".place").textContent = place;
+  select.id = id;
+  select.setAttribute("aria-label", place);
+  block.querySelector("small").id = "note"+id;
+  select.setAttribute("aria-describedby", "note"+id);
+  byId(id[0].toLowerCase()).append(block);
+  select.addEventListener("change", () => change(slots.map(b => b.querySelector("select").value).join("")));
+  return block;
+});
+const guesses = [...document.querySelectorAll("[data-guess]")];
+let pattern = "";
+let guess = "";
+function predict(value) {
+  guess = value;
+  for (const button of guesses) button.setAttribute("aria-pressed", String(button.dataset.guess===guess));
+  for (const id of ["yes","no"]) byId(id).setAttribute("aria-pressed","false");
+  byId("answer").hidden = true;
+}
+for (const button of guesses) button.addEventListener("click", () => predict(guess===button.dataset.guess ? "" : button.dataset.guess));
+function change(code) {
+  pattern = /^[CXMT]{4}$/.test(code) ? code : "CCXM";
+  for (const [i, slot] of slots.entries()) {
+    const c = pattern[i];
+    slot.dataset.state = c;
+    slot.querySelector("select").value = c;
+    slot.querySelector(".symbol").textContent = states[c][0];
+    slot.querySelector("small").textContent = states[c][1];
+  }
+  byId("count").textContent = "收到 " + pattern.replace(/M/g,"").length + " / 4";
+  for (const button of presets) button.setAttribute("aria-pressed",String(button.dataset.case===pattern));
+  predict("");
+  byId("send").hidden = byId("link").hidden = true;
+  byId("link").value = "";
+  byId("shareNote").textContent = "";
+}
+const percent = x => Number((x * 100).toFixed(1)) + "%";
+function draw(id, rate, formula, caption, groups, byTask) {
+  const fig = byId(id);
+  fig.querySelector("strong").textContent = percent(rate);
+  fig.querySelector(".reading span").textContent = formula;
+  fig.querySelector("p").textContent = caption;
+  const strip = fig.querySelector(".strip");
+  strip.replaceChildren();
+  for (const [index, group] of groups.entries()) {
+    for (const [i, c] of group.entries()) {
+      const bar = document.createElement("i");
+      bar.style.flex = String(byTask ? 2 / group.length : 1);
+      if (index && !i && byTask) bar.classList.add("start");
+      if (c === "C") bar.classList.add("win");
+      strip.append(bar);
+    }
+  }
+}
+function decide(choice) {
+  const a = byId("answer"), r = scoreSheet(pattern);
+  const complete = Boolean(r && r.coverage_complete);
+  const right = choice === complete;
+  const missing = names.filter((id, i) => pattern[i] === "M");
+  const cut = names.filter((id, i) => pattern[i] === "T");
+  byId("yes").setAttribute("aria-pressed",String(choice));
+  byId("no").setAttribute("aria-pressed",String(!choice));
+  a.dataset.decision = complete ? "report" : "wait";
+  const title = !r ? "四格全空，没有分数" :
+    !complete ? "还缺 " + missing.length + " 份，先补记录" :
+    cut.length ? "四份都在，汇总时注明截断" : "四份都在，可以按计划汇总";
+  byId("verdict").textContent = (right ? "汇总判断正确。":"再看记录。") + title;
+  let why = "";
+  if (!r) why = "评分器拒绝空样本。0% 表示有答卷但一份也没答对。这里连一份答卷都没有。";
+  else if (!complete) {
+    why = "缺少 " + missing.join("、") + "。";
+    why += r.missing_tasks ? "只收到了 " + (pattern.startsWith("MM") ? "B" : "A") + " 题的记录，两项分数都只描述这道题。" :
+      "现有的两个数字只能描述收到的答卷。不要先把缺失的一格算作答错。";
+  } else why = "两题各有两次记录，逐条平均与按题平均权重一致。";
+  if (cut.length) why += cut.join("、") + " 没正常结束，计入分母并按错答处理。";
+  if (guess) {
+    const key = !r ? "empty" : r.score > r["Pass@1"] ? "micro" : r.score < r["Pass@1"] ? "macro" : "same";
+    const label = {micro:"按答卷算更高",macro:"按题目算更高",same:"两种算法一样高",empty:"没有分数"};
+    why = (guess === key ? "分数猜对了。" : "你猜的是“" + label[guess] + "”，实际是“" + label[key] + "”。") + why;
+  }
+  byId("why").textContent = why;
+  byId("figures").hidden = !r;
+  if (r) {
+    const groups = [pattern.slice(0,2),pattern.slice(2)].map(s => [...s].filter(c => c !== "M"));
+    const nCorrect = xs => xs.filter(x => x === "C").length;
+    const count = nCorrect(groups.flat());
+    const seen = groups.filter(g => g.length);
+    const ratios = seen.map(g => nCorrect(g) + "/" + g.length);
+    const ratio = ratios.length === 2 ? "(" + ratios.join(" + ") + ") ÷ 2" : ratios[0] + " ÷ 1";
+    const steps = groups.map((g, i) => "AB"[i] + (g.length ? " 题占 " + g.length + "/" + r.num_rollouts : " 题缺失"));
+    draw("micro", r.score, count + " ÷ " + r.num_rollouts, steps.join("，") + "。", groups, false);
+    draw("macro", r["Pass@1"], ratio, seen.length === 2 ? "A 和 B 各占一半，蓝色表示答对。" : "只有一道题参与平均。", groups, true);
+  }
+  let tip;
+  if (!r) tip = "试着把 A0 改成答错，再判断一次。";
+  else if (pattern === "CCXM") tip = "把 B1 补成错答。评分命令仍退出 0，你给读者的建议会怎么变？";
+  else if (pattern === "CCXX") tip = "把 A1 改成截断。它写出了 1，为什么还会丢分？";
+  else if (pattern === "CMXX") tip = "换成「少一份错答」。两题各自的正确率变了吗？";
+  else if (r.missing_tasks) tip = "补一份另一题的记录，预测哪个分母先变。";
+  else if (!complete) tip = "把 " + missing[0] + " 改成截断。先猜两个分数会怎么变。";
+  else if (cut.length) tip = "把 " + cut[0] + " 改成缺失。分数和覆盖会一起变吗？";
+  else tip = "让一位同伴改动一格。先说出两个分母，再决定能否汇总。";
+  byId("next").textContent = tip;
+  byId("trail").textContent = "题面 " + pattern + (r ? "　·　" + (complete ? "记录齐全" : "记录不全") + "　·　截断 " + cut.length + " 份　·　评分命令退出 0" : "　·　未生成汇总");
+  a.hidden = false;
+  a.focus({preventScroll:true});
+  if (a.getBoundingClientRect().bottom > window.innerHeight || a.getBoundingClientRect().top < 0) a.scrollIntoView({block:"nearest"});
+}
+function fromLink() { change(location.hash.slice(1)); }
+for (const b of presets) b.addEventListener("click", () => change(b.dataset.case));
+byId("yes").addEventListener("click", () => decide(true));
+byId("no").addEventListener("click", () => decide(false));
+byId("copy").addEventListener("click", async () => {
+  const code = pattern;
+  const link = document.querySelector('link[rel="canonical"]').href + "#" + code;
+  const field = byId("link");
+  byId("send").hidden = false;
+  try {
+    await navigator.clipboard.writeText(link);
+    if (code !== pattern) return;
+    field.hidden = true;
+    byId("shareNote").textContent = "已复制题面 " + code + "。链接不含你的选择。";
+  } catch {
+    if (code !== pattern) return;
+    byId("shareNote").textContent = "请手动复制这条题目链接。";
+    field.value = link;
+    field.hidden = false;
+    field.focus();
+    field.select();
+  }
+});
+window.addEventListener("hashchange", fromLink);
+fromLink();
+</script>
+</body>
+</html>
